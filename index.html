@@ -75,12 +75,7 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
-    html {
-      font-size: 16px;
-      overflow-x: hidden;
-      overscroll-behavior-y: contain;
-      touch-action: manipulation;
-    }
+    html { font-size: 16px; overflow-x: hidden; overscroll-behavior-y: contain; touch-action: manipulation; }
 
     body {
       font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -96,96 +91,31 @@
       -webkit-user-select: none;
     }
 
-    input, textarea, select, .share-preview-text {
-      user-select: text;
-      -webkit-user-select: text;
-    }
+    input, textarea, select, .share-preview-text { user-select: text; -webkit-user-select: text; }
 
     .ico { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .ico svg {
-      display: block;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 1.75;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
+    .ico svg { display: block; stroke: currentColor; fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 
-    /* --- SPLASH SCREEN --- */
+    /* SPLASH SCREEN */
     .splash-screen {
-      position: fixed;
-      inset: 0;
-      z-index: 999;
-      background: var(--bg);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-      padding: 24px;
-      transition: opacity 0.45s ease, transform 0.45s ease;
+      position: fixed; inset: 0; z-index: 999; background: var(--bg);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 14px; padding: 24px; transition: opacity 0.45s ease, transform 0.45s ease;
     }
     .splash-screen.hidden { opacity: 0; transform: scale(1.03); pointer-events: none; }
-
-    .splash-logo-wrap {
-      width: 74px;
-      height: 74px;
-      border-radius: 20px;
-      overflow: hidden;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.22);
-      animation: splashPop 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
+    .splash-logo-wrap { width: 74px; height: 74px; border-radius: 20px; overflow: hidden; box-shadow: 0 14px 36px rgba(0,0,0,0.22); animation: splashPop 0.65s cubic-bezier(0.22,1,0.36,1) forwards; }
     .splash-logo-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
-
-    .splash-title {
-      font-size: 1.25rem;
-      font-weight: 800;
-      letter-spacing: 0.22em;
-      padding-left: 0.22em;
-      opacity: 0;
-      animation: splashSlideUp 0.55s 0.14s ease forwards;
-    }
-
-    .splash-subtitle {
-      font-size: 0.68rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-top: -8px;
-      opacity: 0;
-      animation: splashSlideUp 0.55s 0.24s ease forwards;
-    }
-
-    .splash-bar-track {
-      width: 100px;
-      height: 2px;
-      background: var(--border-strong);
-      border-radius: 99px;
-      overflow: hidden;
-      margin-top: 4px;
-    }
-    .splash-bar-fill {
-      width: 40%;
-      height: 100%;
-      background: var(--accent);
-      border-radius: 99px;
-      animation: splashSweep 1.05s ease-in-out infinite;
-    }
+    .splash-title { font-size: 1.25rem; font-weight: 800; letter-spacing: 0.22em; padding-left: 0.22em; opacity: 0; animation: splashSlideUp 0.55s 0.14s ease forwards; }
+    .splash-subtitle { font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-top: -8px; opacity: 0; animation: splashSlideUp 0.55s 0.24s ease forwards; }
+    .splash-bar-track { width: 100px; height: 2px; background: var(--border-strong); border-radius: 99px; overflow: hidden; margin-top: 4px; }
+    .splash-bar-fill { width: 40%; height: 100%; background: var(--accent); border-radius: 99px; animation: splashSweep 1.05s ease-in-out infinite; }
 
     @keyframes splashPop { 0% { opacity: 0; transform: scale(0.75); } 100% { opacity: 1; transform: scale(1); } }
     @keyframes splashSlideUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
     @keyframes splashSweep { 0% { transform: translateX(-110%); } 100% { transform: translateX(270%); } }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    .preview-banner {
-      background: var(--primary);
-      color: var(--primary-text);
-      font-size: 0.72rem;
-      font-weight: 600;
-      text-align: center;
-      padding: calc(5px + env(safe-area-inset-top)) 12px 5px;
-      display: none;
-    }
+    .preview-banner { background: var(--primary); color: var(--primary-text); font-size: 0.72rem; font-weight: 600; text-align: center; padding: calc(5px + env(safe-area-inset-top)) 12px 5px; display: none; }
 
     /* Login */
     .auth-screen { min-height: 100vh; display: none; align-items: center; justify-content: center; padding: 20px; }
@@ -193,40 +123,21 @@
     .auth-icon { width: 68px; height: 68px; border-radius: 18px; margin: 0 auto 18px; display: block; box-shadow: var(--shadow-float); }
     .auth-card h1 { font-size: 1.45rem; font-weight: 800; letter-spacing: 0.2em; padding-left: 0.2em; margin-bottom: 10px; }
     .auth-card p { color: var(--muted); font-size: 0.88rem; margin-bottom: 26px; }
-
     .google-btn {
-      width: 100%;
-      padding: 13px 18px;
-      border-radius: 14px;
-      border: 1px solid var(--border-strong);
-      background: var(--card);
-      color: var(--text);
-      font-family: inherit;
-      font-size: 0.92rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      box-shadow: var(--shadow-sm);
-      transition: all 0.16s;
+      width: 100%; padding: 13px 18px; border-radius: 14px; border: 1px solid var(--border-strong);
+      background: var(--card); color: var(--text); font-family: inherit; font-size: 0.92rem; font-weight: 600;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      box-shadow: var(--shadow-sm); transition: all 0.16s;
     }
     .google-btn:hover { background: var(--surface-2); }
     .auth-note { margin-top: 20px; font-size: 0.75rem; color: var(--muted); display: flex; align-items: center; justify-content: center; gap: 6px; }
 
     /* Header */
     header {
-      background: var(--glass);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 50;
+      background: var(--glass); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 50;
       padding: calc(9px + env(safe-area-inset-top)) 16px 9px;
     }
-
     .header-inner { max-width: 1140px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
     .brand-mark { width: 30px; height: 30px; border-radius: 8px; overflow: hidden; flex-shrink: 0; border: 1px solid var(--border); }
@@ -241,21 +152,9 @@
     @keyframes pulseDot { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
 
     .user-profile-chip {
-      height: 34px;
-      border-radius: 99px;
-      border: 1px solid var(--border);
-      background: transparent;
-      color: var(--text);
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 2px;
-      font-family: inherit;
-      font-size: 0.8rem;
-      font-weight: 600;
-      flex-shrink: 0;
-      transition: background 0.15s;
+      height: 34px; border-radius: 99px; border: 1px solid var(--border); background: transparent;
+      color: var(--text); cursor: pointer; display: inline-flex; align-items: center; gap: 7px; padding: 2px;
+      font-family: inherit; font-size: 0.8rem; font-weight: 600; flex-shrink: 0; transition: background 0.15s;
     }
     .user-profile-chip:hover { background: var(--surface-2); }
     .user-profile-chip img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; display: block; }
@@ -266,68 +165,22 @@
     main { max-width: 1140px; margin: 16px auto; padding: 0 16px; }
 
     /* Navigation Dock */
-    .nav-dock-wrap {
-      position: fixed;
-      bottom: calc(12px + env(safe-area-inset-bottom));
-      left: 0;
-      right: 0;
-      z-index: 60;
-      display: flex;
-      justify-content: center;
-      padding: 0 16px;
-      pointer-events: none;
-    }
-
+    .nav-dock-wrap { position: fixed; bottom: calc(12px + env(safe-area-inset-bottom)); left: 0; right: 0; z-index: 60; display: flex; justify-content: center; padding: 0 16px; pointer-events: none; }
     .nav-bar {
-      pointer-events: auto;
-      width: 100%;
-      max-width: 420px;
-      background: var(--glass-strong);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      border: 1px solid var(--border-strong);
-      border-radius: 99px;
-      display: flex;
-      align-items: center;
-      padding: 5px;
-      box-shadow: var(--shadow-float);
+      pointer-events: auto; width: 100%; max-width: 420px; background: var(--glass-strong);
+      backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--border-strong); border-radius: 99px; display: flex; align-items: center; padding: 5px; box-shadow: var(--shadow-float);
     }
-
     .nav-btn {
-      flex: 1;
-      background: transparent;
-      border: none;
-      padding: 8px 6px;
-      border-radius: 99px;
-      font-family: inherit;
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: var(--muted);
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      flex: 1; background: transparent; border: none; padding: 8px 6px; border-radius: 99px;
+      font-family: inherit; font-size: 0.72rem; font-weight: 600; color: var(--muted); cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; gap: 3px; transition: all 0.2s cubic-bezier(0.22,1,0.36,1);
     }
     .nav-btn:hover { color: var(--text); }
     .nav-btn.active { background: var(--primary); color: var(--primary-text); }
 
     /* Buttons */
-    .btn {
-      border: none;
-      border-radius: 11px;
-      padding: 10px 16px;
-      font-family: inherit;
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      transition: all 0.15s ease;
-    }
+    .btn { border: none; border-radius: 11px; padding: 10px 16px; font-family: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; transition: all 0.15s ease; }
     .btn:active { transform: scale(0.96); }
     .btn:disabled { opacity: 0.5; cursor: not-allowed; }
     .btn-primary { background: var(--primary); color: var(--primary-text); }
@@ -354,43 +207,18 @@
     .wardrobe-top-bar { display: flex; align-items: center; gap: 6px; margin-bottom: 12px; }
     .filter-pills { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 6px; padding: 2px 0; flex: 1; scrollbar-width: none; }
     .filter-pills::-webkit-scrollbar { display: none; }
-
     .pill {
-      padding: 6px 12px;
-      border-radius: 99px;
-      border: 1px solid transparent;
-      background: var(--surface-2);
-      font-family: inherit;
-      font-size: 0.79rem;
-      font-weight: 600;
-      color: var(--muted);
-      cursor: pointer;
-      white-space: nowrap;
-      flex-shrink: 0;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      transition: all 0.15s;
+      padding: 6px 12px; border-radius: 99px; border: 1px solid transparent; background: var(--surface-2);
+      font-family: inherit; font-size: 0.79rem; font-weight: 600; color: var(--muted); cursor: pointer;
+      white-space: nowrap; flex-shrink: 0; display: inline-flex; align-items: center; gap: 5px; transition: all 0.15s;
     }
     .pill:hover { color: var(--text); background: var(--surface-3); }
     .pill.active { background: var(--primary); color: var(--primary-text); }
 
     .filter-icon-btn {
-      height: 32px;
-      padding: 0 10px;
-      border-radius: 99px;
-      border: 1px solid var(--border-strong);
-      background: transparent;
-      color: var(--text);
-      font-family: inherit;
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-      flex-shrink: 0;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
+      height: 32px; padding: 0 10px; border-radius: 99px; border: 1px solid var(--border-strong);
+      background: transparent; color: var(--text); font-family: inherit; font-size: 0.78rem; font-weight: 600;
+      cursor: pointer; white-space: nowrap; flex-shrink: 0; display: inline-flex; align-items: center; gap: 5px;
     }
     .filter-icon-btn.has-active { border-color: var(--accent); color: var(--accent-text); background: var(--accent-soft); }
 
@@ -400,113 +228,41 @@
     .sub-filters-footer { display: flex; justify-content: flex-end; margin-top: 8px; }
 
     select, input[type="text"], textarea {
-      padding: 8px 10px;
-      border: 1px solid var(--border-strong);
-      border-radius: 10px;
-      background: var(--card);
-      font-size: 0.85rem;
-      color: var(--text);
-      outline: none;
-      font-family: inherit;
-      width: 100%;
-      transition: border-color 0.15s;
+      padding: 8px 10px; border: 1px solid var(--border-strong); border-radius: 10px; background: var(--card);
+      font-size: 0.85rem; color: var(--text); outline: none; font-family: inherit; width: 100%; transition: border-color 0.15s;
     }
     select:focus, input:focus, textarea:focus { border-color: var(--accent); }
 
     /* LOOKBOOK GRID */
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 22px 14px; }
     .item-card { background: transparent; display: flex; flex-direction: column; gap: 7px; min-width: 0; }
-
-    .item-media {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 4 / 5;
-      background: var(--surface-2);
-      border-radius: var(--radius);
-      overflow: hidden;
-    }
-
-    .card-carousel {
-      display: flex;
-      width: 100%;
-      height: 100%;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      scroll-behavior: smooth;
-      scrollbar-width: none;
-      cursor: pointer;
-    }
+    .item-media { position: relative; width: 100%; aspect-ratio: 4 / 5; background: var(--surface-2); border-radius: var(--radius); overflow: hidden; }
+    .card-carousel { display: flex; width: 100%; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; cursor: pointer; }
     .card-carousel::-webkit-scrollbar { display: none; }
-
-    .card-slide {
-      flex: 0 0 100%;
-      width: 100%;
-      height: 100%;
-      scroll-snap-align: start;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 7px;
-    }
+    .card-slide { flex: 0 0 100%; width: 100%; height: 100%; scroll-snap-align: start; display: flex; align-items: center; justify-content: center; padding: 7px; }
     .card-slide img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
 
     .card-top-actions { position: absolute; top: 8px; left: 8px; display: flex; gap: 5px; z-index: 4; }
     .media-pill-btn {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      border: 1px solid var(--border);
-      background: var(--glass-strong);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      color: var(--muted);
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.14s;
+      width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--border);
+      background: var(--glass-strong); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      color: var(--muted); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: all 0.14s;
     }
     .media-pill-btn:hover { color: var(--text); }
-    .media-pill-btn.fav-active { color: var(--gold); background: var(--gold-soft); border-color: rgba(217, 119, 6, 0.35); }
+    .media-pill-btn.fav-active { color: var(--gold); background: var(--gold-soft); border-color: rgba(217,119,6,0.35); }
     .media-pill-btn.fav-active svg { fill: currentColor; }
 
     .carousel-arrow {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      border: none;
-      background: rgba(11, 12, 14, 0.55);
-      color: #fff;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      opacity: 0;
-      transition: opacity 0.16s;
-      z-index: 4;
+      position: absolute; top: 50%; transform: translateY(-50%); width: 26px; height: 26px; border-radius: 50%;
+      border: none; background: rgba(11,12,14,0.55); color: #fff; cursor: pointer; display: inline-flex;
+      align-items: center; justify-content: center; opacity: 0; transition: opacity 0.16s; z-index: 4;
     }
     .item-media:hover .carousel-arrow { opacity: 1; }
     .carousel-arrow.prev { left: 7px; }
     .carousel-arrow.next { right: 7px; }
 
-    .card-dots {
-      position: absolute;
-      bottom: 7px;
-      left: 50%;
-      transform: translateX(-50%);
-      display: flex;
-      gap: 4px;
-      padding: 3px 6px;
-      border-radius: 99px;
-      background: rgba(11, 12, 14, 0.38);
-      backdrop-filter: blur(5px);
-      z-index: 4;
-      pointer-events: none;
-    }
-    .card-dot { width: 4px; height: 4px; border-radius: 50%; background: rgba(255, 255, 255, 0.48); transition: all 0.2s; }
+    .card-dots { position: absolute; bottom: 7px; left: 50%; transform: translateX(-50%); display: flex; gap: 4px; padding: 3px 6px; border-radius: 99px; background: rgba(11,12,14,0.38); backdrop-filter: blur(5px); z-index: 4; pointer-events: none; }
+    .card-dot { width: 4px; height: 4px; border-radius: 50%; background: rgba(255,255,255,0.48); transition: all 0.2s; }
     .card-dot.active { width: 11px; border-radius: 99px; background: #ffffff; }
 
     .card-meta { padding: 0 2px; cursor: pointer; min-width: 0; }
@@ -525,21 +281,7 @@
     .gen-controls { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .gen-extras-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; align-items: center; justify-content: space-between; }
     .gen-toggles { display: flex; flex-wrap: wrap; gap: 6px; }
-
-    .toggle-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 6px 11px;
-      border-radius: 99px;
-      border: 1px solid var(--border-strong);
-      background: transparent;
-      font-size: 0.77rem;
-      font-weight: 600;
-      color: var(--muted);
-      cursor: pointer;
-      transition: all 0.14s;
-    }
+    .toggle-chip { display: inline-flex; align-items: center; gap: 5px; padding: 6px 11px; border-radius: 99px; border: 1px solid var(--border-strong); background: transparent; font-size: 0.77rem; font-weight: 600; color: var(--muted); cursor: pointer; transition: all 0.14s; }
     .toggle-chip input { display: none; }
     .toggle-chip:has(input:checked) { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-text); }
 
@@ -585,35 +327,12 @@
     .ios-tip-box { background: var(--accent-soft); color: var(--accent-text); border-radius: 11px; padding: 10px 12px; font-size: 0.78rem; margin-top: 14px; }
 
     /* Modals */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(11, 12, 14, 0.56);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 100;
-      padding: 14px;
-    }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(11,12,14,0.56); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; z-index: 100; padding: 14px; }
     .modal-backdrop.open { display: flex; }
-    .modal-backdrop.top-layer { z-index: 130; background: rgba(11, 12, 14, 0.74); }
-    .modal-backdrop.dialog-layer { z-index: 160; background: rgba(11, 12, 14, 0.68); }
+    .modal-backdrop.top-layer { z-index: 130; background: rgba(11,12,14,0.74); }
+    .modal-backdrop.dialog-layer { z-index: 160; background: rgba(11,12,14,0.68); }
 
-    .modal {
-      background: var(--card);
-      color: var(--text);
-      border: 1px solid var(--border-strong);
-      border-radius: 22px;
-      width: 100%;
-      max-width: 540px;
-      max-height: 90vh;
-      overflow-y: auto;
-      padding: 20px;
-      box-shadow: var(--shadow-float);
-      animation: modalIn 0.2s cubic-bezier(0.22, 1, 0.36, 1);
-    }
+    .modal { background: var(--card); color: var(--text); border: 1px solid var(--border-strong); border-radius: 22px; width: 100%; max-width: 540px; max-height: 90vh; overflow-y: auto; padding: 20px; box-shadow: var(--shadow-float); animation: modalIn 0.2s cubic-bezier(0.22,1,0.36,1); }
     .modal.modal-sm { max-width: 390px; }
     .sheet-handle { display: none; }
     @keyframes modalIn { from { opacity: 0; transform: scale(0.96) translateY(8px); } to { opacity: 1; transform: scale(1) translateY(0); } }
@@ -657,54 +376,89 @@
     .tut-dot.active { width: 20px; background: var(--accent); }
     .tut-footer { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 
-    /* Upload, Paste, Official Search & AI Background Removal */
+    /* Upload, Paste, Official Search, Reorder & AI BG Removal */
     .upload-zone { border: 1.5px dashed var(--border-strong); border-radius: 13px; padding: 13px; text-align: center; cursor: pointer; background: var(--bg); margin-bottom: 8px; display: flex; flex-direction: column; align-items: center; gap: 3px; }
     .upload-zone:hover { border-color: var(--accent); background: var(--accent-soft); }
 
-    .photo-tools-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 7px;
-      margin-bottom: 10px;
+    .photo-tools-row { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-bottom: 10px; }
+
+    .bg-remove-status { display: none; align-items: center; justify-content: center; gap: 8px; background: var(--accent-soft); color: var(--accent-text); padding: 8px 12px; border-radius: 10px; font-size: 0.78rem; font-weight: 600; margin-bottom: 10px; }
+    .bg-remove-status.active { display: flex; }
+    .mini-spinner { width: 14px; height: 14px; border: 2px solid currentColor; border-top-color: transparent; border-radius: 50%; animation: spin 0.75s linear infinite; flex-shrink: 0; }
+
+    .photo-order-hint {
+      display: none;
+      font-size: 0.73rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .photo-order-hint.visible { display: block; }
+
+    .photo-thumbs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(90px, 1fr)); gap: 8px; margin-bottom: 10px; }
+    .thumb-tile {
+      position: relative;
+      border: 2px solid var(--border);
+      border-radius: 11px;
+      overflow: hidden;
+      background: var(--surface-2);
+      aspect-ratio: 1 / 1;
+      transition: transform 0.14s, border-color 0.14s, opacity 0.14s;
+    }
+    .thumb-tile[draggable="true"] { cursor: grab; }
+    .thumb-tile.is-cover { border-color: var(--accent); }
+    .thumb-tile.dragging { opacity: 0.4; }
+    .thumb-tile.drag-over { border-color: var(--accent); transform: scale(1.04); }
+    .thumb-tile img { width: 100%; height: 100%; object-fit: contain; display: block; padding: 3px; pointer-events: none; }
+
+    .thumb-order-pill {
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      background: rgba(11, 12, 14, 0.72);
+      color: #fff;
+      font-size: 0.58rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 99px;
+      z-index: 2;
+    }
+    .thumb-tile.is-cover .thumb-order-pill {
+      background: var(--accent);
+      text-transform: uppercase;
     }
 
-    .bg-remove-status {
-      display: none;
+    .thumb-del-btn {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(11, 12, 14, 0.72);
+      color: #fff;
+      cursor: pointer;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      background: var(--accent-soft);
-      color: var(--accent-text);
-      padding: 8px 12px;
-      border-radius: 10px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      margin-bottom: 10px;
+      z-index: 2;
     }
-    .bg-remove-status.active { display: flex; }
-    .mini-spinner {
-      width: 14px;
-      height: 14px;
-      border: 2px solid currentColor;
-      border-top-color: transparent;
-      border-radius: 50%;
-      animation: spin 0.75s linear infinite;
-      flex-shrink: 0;
-    }
+    .thumb-del-btn:hover { background: var(--danger); }
 
-    .photo-thumbs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; margin-bottom: 10px; }
-    .thumb-tile { position: relative; border: 2px solid var(--border); border-radius: 11px; overflow: hidden; background: var(--surface-2); aspect-ratio: 1 / 1; }
-    .thumb-tile.is-cover { border-color: var(--accent); }
-    .thumb-tile img { width: 100%; height: 100%; object-fit: contain; display: block; padding: 2px; }
-    .thumb-actions { position: absolute; inset: auto 0 0 0; background: rgba(11, 12, 14, 0.78); display: flex; justify-content: space-around; padding: 4px 2px; }
+    .thumb-actions {
+      position: absolute;
+      inset: auto 0 0 0;
+      background: rgba(11, 12, 14, 0.8);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 4px 2px;
+      z-index: 2;
+    }
     .thumb-btn { background: none; border: none; color: #fff; cursor: pointer; padding: 2px 4px; display: inline-flex; border-radius: 4px; }
-    .thumb-btn:hover { background: rgba(255,255,255,0.2); }
-    .cover-pill { position: absolute; top: 4px; left: 4px; background: var(--accent); color: #fff; font-size: 0.55rem; font-weight: 700; text-transform: uppercase; padding: 2px 5px; border-radius: 99px; }
+    .thumb-btn:hover { background: rgba(255,255,255,0.22); }
 
-    .ai-cutout-bar {
-      display: none;
-      margin-bottom: 12px;
-    }
+    .ai-cutout-bar { display: none; margin-bottom: 12px; }
     .ai-cutout-bar.visible { display: flex; }
 
     .color-box-panel { background: var(--surface-2); border-radius: 13px; padding: 11px; margin-bottom: 14px; }
@@ -730,43 +484,19 @@
     .share-preview-text { background: var(--surface-2); border-radius: 11px; padding: 11px; font-size: 0.8rem; white-space: pre-wrap; margin-bottom: 14px; max-height: 190px; overflow-y: auto; }
 
     .toast {
-      position: fixed;
-      top: calc(14px + env(safe-area-inset-top));
-      right: 16px;
-      left: 16px;
-      max-width: 340px;
-      margin: 0 auto;
-      background: var(--primary);
-      color: var(--primary-text);
-      padding: 10px 16px;
-      border-radius: 99px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      box-shadow: var(--shadow-float);
-      z-index: 250;
-      opacity: 0;
-      transform: translateY(-10px);
-      pointer-events: none;
-      text-align: center;
-      transition: all 0.25s;
+      position: fixed; top: calc(14px + env(safe-area-inset-top)); right: 16px; left: 16px; max-width: 340px; margin: 0 auto;
+      background: var(--primary); color: var(--primary-text); padding: 10px 16px; border-radius: 99px; font-size: 0.8rem; font-weight: 600;
+      box-shadow: var(--shadow-float); z-index: 250; opacity: 0; transform: translateY(-10px); pointer-events: none; text-align: center; transition: all 0.25s;
     }
     .toast.show { opacity: 1; transform: translateY(0); }
 
-    @media (min-width: 641px) {
-      .user-profile-chip { padding-right: 11px; }
-    }
-
-    @media (min-width: 720px) {
-      .filter-pills { flex-wrap: wrap; }
-      .sub-filters-panel { display: block; }
-      #filterToggleBtn { display: none; }
-    }
+    @media (min-width: 641px) { .user-profile-chip { padding-right: 11px; } }
+    @media (min-width: 720px) { .filter-pills { flex-wrap: wrap; } .sub-filters-panel { display: block; } #filterToggleBtn { display: none; } }
 
     /* OTTIMIZZAZIONE NATIVA SMARTPHONE */
     @media (max-width: 640px) {
       html { font-size: 14px; }
       body { padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
-
       .desktop-only { display: none !important; }
       .mobile-only { display: inline-flex !important; }
       .sync-indicator { display: none; }
@@ -777,7 +507,6 @@
       .brand-title { font-size: 0.9rem; letter-spacing: 0.16em; }
       .stats-badge { font-size: 0.72rem; }
       .header-right { gap: 6px; }
-
       #themeToggleBtn, #addBtnHeader { width: 32px; height: 32px; padding: 0; border-radius: 50%; }
       .user-profile-chip { height: 32px; width: 32px; padding: 1px; justify-content: center; }
       .user-profile-chip img { width: 28px; height: 28px; }
@@ -800,14 +529,7 @@
       .carousel-arrow { display: none; }
 
       .nav-dock-wrap { bottom: 0; padding: 0; }
-      .nav-bar {
-        max-width: 100%;
-        border-radius: 0;
-        border: none;
-        border-top: 1px solid var(--border);
-        padding: 5px 8px calc(6px + env(safe-area-inset-bottom));
-        box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.04);
-      }
+      .nav-bar { max-width: 100%; border-radius: 0; border: none; border-top: 1px solid var(--border); padding: 5px 8px calc(6px + env(safe-area-inset-bottom)); box-shadow: 0 -2px 12px rgba(0,0,0,0.04); }
       .nav-btn { border-radius: 10px; padding: 5px 4px; gap: 2px; font-size: 0.7rem; }
       .nav-btn.active { background: transparent; color: var(--accent-text); }
 
@@ -822,21 +544,10 @@
 
       .modal-backdrop:not(.dialog-layer) { align-items: flex-end; padding: 0; }
       .modal-backdrop:not(.dialog-layer) .modal {
-        border-radius: 22px 22px 0 0;
-        border-bottom: none;
-        max-width: 100%;
-        max-height: 88vh;
-        padding: 10px 16px calc(18px + env(safe-area-inset-bottom));
-        animation: sheetUp 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+        border-radius: 22px 22px 0 0; border-bottom: none; max-width: 100%; max-height: 88vh;
+        padding: 10px 16px calc(18px + env(safe-area-inset-bottom)); animation: sheetUp 0.26s cubic-bezier(0.22,1,0.36,1);
       }
-      .modal-backdrop:not(.dialog-layer) .sheet-handle {
-        display: block;
-        width: 36px;
-        height: 4px;
-        border-radius: 99px;
-        background: var(--border-strong);
-        margin: 0 auto 12px;
-      }
+      .modal-backdrop:not(.dialog-layer) .sheet-handle { display: block; width: 36px; height: 4px; border-radius: 99px; background: var(--border-strong); margin: 0 auto 12px; }
 
       .form-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
       .detail-gallery-main { height: 30vh; min-height: 190px; }
@@ -1015,23 +726,15 @@
 
           <div class="settings-block">
             <div class="settings-row">
-              <div>
-                <strong style="font-size:0.9rem;">Aspetto</strong>
-                <div style="font-size:0.78rem; color:var(--muted);">Tema Chiaro o Dark Mode</div>
-              </div>
+              <div><strong style="font-size:0.9rem;">Aspetto</strong><div style="font-size:0.78rem; color:var(--muted);">Tema Chiaro o Dark Mode</div></div>
               <button type="button" class="btn btn-outline btn-sm" id="settingsThemeBtn" onclick="toggleTheme()"></button>
             </div>
           </div>
 
           <div class="settings-block">
             <div class="settings-row">
-              <div>
-                <strong style="font-size:0.9rem;">Guida rapida (Tutorial)</strong>
-                <div style="font-size:0.78rem; color:var(--muted);">Rivedi tutte le funzioni di TRAMA</div>
-              </div>
-              <button type="button" class="btn btn-outline btn-sm" onclick="openTutorial(0)">
-                <span class="ico" data-icon="book" data-size="14"></span><span>Tutorial</span>
-              </button>
+              <div><strong style="font-size:0.9rem;">Guida rapida (Tutorial)</strong><div style="font-size:0.78rem; color:var(--muted);">Rivedi tutte le funzioni di TRAMA</div></div>
+              <button type="button" class="btn btn-outline btn-sm" onclick="openTutorial(0)"><span class="ico" data-icon="book" data-size="14"></span><span>Tutorial</span></button>
             </div>
             <div class="ios-tip-box">
               <strong>Installazione su iPhone / iPad (iOS):</strong> apri il link in <strong>Safari</strong>, tocca <strong>Condividi</strong> e scegli <strong>Aggiungi alla schermata Home</strong>.
@@ -1180,12 +883,15 @@
           <span id="bgRemoveText">Rimozione sfondo AI in corso...</span>
         </div>
 
+        <div id="photoOrderHint" class="photo-order-hint">
+          Usa le frecce ◀ ▶ (o trascina da PC) per scegliere l'ordine: la <strong>Cover</strong> è la prima foto visibile.
+        </div>
         <div id="photoThumbsGrid" class="photo-thumbs-grid" style="display:none;"></div>
 
         <div id="aiCutoutBar" class="ai-cutout-bar">
           <button type="button" class="btn btn-outline btn-sm" style="width:100%;" id="aiCutoutMainBtn" onclick="removeBgFromPhoto(0)">
             <span class="ico" data-icon="wand" data-size="14"></span>
-            <span>Rimuovi sfondo AI dalla foto principale</span>
+            <span>Rimuovi sfondo AI dalla foto Cover</span>
           </button>
         </div>
 
@@ -1336,7 +1042,6 @@
       measurementId: "G-4QNHZ8BBEF"
     };
 
-    // --- ICONE VETTORIALI MINIMAL ---
     const SVG_PATHS = {
       hanger: '<path d="M10.5 6.5a1.8 1.8 0 1 1 3.2 1.1c-.7.7-1.7 1.1-1.7 2.4m0 0-8.2 5.4a1.4 1.4 0 0 0 .8 2.6h14.8a1.4 1.4 0 0 0 .8-2.6L12 10z"/>',
       shirt: '<path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/>',
@@ -1404,8 +1109,7 @@
     // --- COLONNE MOBILE ---
     let mobileCols = Number(localStorage.getItem('trama_mobile_cols') || 2);
     function applyMobileCols() {
-      const grid = document.getElementById('wardrobeGrid');
-      const btn = document.getElementById('gridColsBtn');
+      const grid = document.getElementById('wardrobeGrid'), btn = document.getElementById('gridColsBtn');
       if (grid) grid.classList.toggle('cols-3', mobileCols === 3);
       if (btn) btn.innerHTML = iconSvg(mobileCols === 3 ? 'grid2' : 'grid3', 14);
     }
@@ -1420,25 +1124,13 @@
       const isDark = theme === 'dark';
       document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
       localStorage.setItem('trama_theme', isDark ? 'dark' : 'light');
-
       const meta = document.getElementById('metaThemeColor');
       if (meta) meta.setAttribute('content', isDark ? '#0b0c0e' : '#faf9f7');
-
       const headerBtn = document.getElementById('themeToggleBtn');
-      if (headerBtn) {
-        headerBtn.innerHTML = isDark
-          ? `${iconSvg('sun', 15)} <span class="desktop-only">Chiaro</span>`
-          : `${iconSvg('moon', 15)} <span class="desktop-only">Dark</span>`;
-      }
-
+      if (headerBtn) headerBtn.innerHTML = isDark ? `${iconSvg('sun', 15)} <span class="desktop-only">Chiaro</span>` : `${iconSvg('moon', 15)} <span class="desktop-only">Dark</span>`;
       const settingsBtn = document.getElementById('settingsThemeBtn');
-      if (settingsBtn) {
-        settingsBtn.innerHTML = isDark
-          ? `${iconSvg('sun', 14)} <span>Tema Chiaro</span>`
-          : `${iconSvg('moon', 14)} <span>Dark Mode</span>`;
-      }
+      if (settingsBtn) settingsBtn.innerHTML = isDark ? `${iconSvg('sun', 14)} <span>Tema Chiaro</span>` : `${iconSvg('moon', 14)} <span>Dark Mode</span>`;
     }
-
     function toggleTheme() { applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'); }
     applyTheme(localStorage.getItem('trama_theme') || localStorage.getItem('guardaroba_theme') || 'light');
 
@@ -1456,10 +1148,8 @@
 
     async function triggerPwaInstall() {
       if (!deferredInstallPrompt) return;
-      deferredInstallPrompt.prompt();
-      await deferredInstallPrompt.userChoice;
-      deferredInstallPrompt = null;
-      document.getElementById('installPwaBtn').style.display = 'none';
+      deferredInstallPrompt.prompt(); await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null; document.getElementById('installPwaBtn').style.display = 'none';
     }
 
     // --- CONVERSIONE TAGLIE ---
@@ -1698,16 +1388,11 @@
     ];
 
     const COLOR_GROUPS = [
-      { id: 'nero', label: 'Nero' },
-      { id: 'bianco', label: 'Bianco / Panna' },
-      { id: 'grigio', label: 'Grigio / Antracite' },
-      { id: 'beige', label: 'Beige / Tortora' },
-      { id: 'marrone', label: 'Marrone' },
-      { id: 'blu', label: 'Blu / Azzurro / Denim' },
-      { id: 'verde', label: 'Verde / Salvia / Oliva' },
-      { id: 'rosso', label: 'Rosso / Bordeaux' },
-      { id: 'giallo', label: 'Giallo / Arancione / Senape' },
-      { id: 'rosa', label: 'Rosa / Viola' }
+      { id: 'nero', label: 'Nero' }, { id: 'bianco', label: 'Bianco / Panna' },
+      { id: 'grigio', label: 'Grigio / Antracite' }, { id: 'beige', label: 'Beige / Tortora' },
+      { id: 'marrone', label: 'Marrone' }, { id: 'blu', label: 'Blu / Azzurro / Denim' },
+      { id: 'verde', label: 'Verde / Salvia / Oliva' }, { id: 'rosso', label: 'Rosso / Bordeaux' },
+      { id: 'giallo', label: 'Giallo / Arancione / Senape' }, { id: 'rosa', label: 'Rosa / Viola' }
     ];
 
     const TUTORIAL_SLIDES = [
@@ -1718,13 +1403,13 @@
         bullets: [
           { icon: 'search', text: 'Scrivi <strong>Marca</strong> e modello per cercare le <strong>foto ufficiali online</strong> e incollarle in un tap.' },
           { icon: 'wand', text: 'Usa <strong>Rimuovi sfondo AI</strong> per trasformare le foto di casa in foto da catalogo!' },
-          { icon: 'ruler', text: 'Conversione automatica taglie <strong>EU, US, MX e UK</strong>.' }
+          { icon: 'chevronRight', text: 'Riordina le foto con <strong>◀ ▶</strong> o trascinandole da PC.' }
         ]
       },
       {
         icon: 'pipette',
         title: 'Colore Reale & WhatsApp',
-        desc: 'Campiona la tinta esatta dalla foto e condividi ogni capo.',
+        desc: 'Campiona la tinta dalla foto e condividi ogni capo.',
         bullets: [
           { icon: 'pipette', text: 'Tocca il tessuto con <strong>Campiona</strong> per rilevare il colore reale.' },
           { icon: 'share', text: 'Premi <strong>Condividi</strong> accanto alla stella per mandare foto e scheda tecnica su <strong>WhatsApp</strong>.' }
@@ -1756,8 +1441,7 @@
     let auth = null, fs = null, currentUser = null;
     let unsubClothes = null, unsubOutfits = null, unsubProfile = null;
     let splashDismissed = false, tutorialAutoChecked = false, tutIndex = 0;
-    let bgRemoverFn = null;
-    let isRemovingBg = false;
+    let bgRemoverFn = null, isRemovingBg = false, dragSrcIdx = null;
 
     let wardrobe = [], savedOutfits = [], userProfile = {};
     let activeMacroFilter = 'all';
@@ -1772,20 +1456,15 @@
     let samplerState = { hex: '#1e3a8a', name: 'Blu Navy', photoIdx: 0 };
     let _confirmResolver = null;
 
-    // --- CERCA FOTO UFFICIALI + INCOLLA DAGLI APPUNTI ---
+    // --- CERCA FOTO UFFICIALI + INCOLLA ---
     function openOfficialPhotoSearch() {
       const brand = document.getElementById('itemBrand').value.trim();
       const name = document.getElementById('itemName').value.trim();
       const catInfo = getCategoryInfo(document.getElementById('itemCategory').value);
       const color = document.getElementById('itemColorName').value.trim();
-
       const parts = [brand, name || catInfo.label, color].filter(Boolean);
-      if (parts.length === 0) {
-        showToast('Scrivi prima almeno la marca o il nome del capo.');
-        return;
-      }
-      const query = encodeURIComponent(parts.join(' '));
-      window.open(`https://www.google.com/search?tbm=isch&q=${query}`, '_blank', 'noopener');
+      if (!parts.length) { showToast('Scrivi prima almeno la marca o il nome del capo.'); return; }
+      window.open(`https://www.google.com/search?tbm=isch&q=${encodeURIComponent(parts.join(' '))}`, '_blank', 'noopener');
       showToast('Copia la foto ufficiale dal browser, poi torna qui e premi Incolla!');
     }
 
@@ -1796,8 +1475,7 @@
         reader.onerror = reject;
         reader.readAsDataURL(blob);
       });
-      const compressed = await compressImageDataUrl(dataUrl, 680, 0.76);
-      currentImages.push(compressed);
+      currentImages.push(await compressImageDataUrl(dataUrl, 680, 0.76));
       renderFormThumbs();
       showToast('Foto incollata!');
     }
@@ -1811,28 +1489,16 @@
         const items = await navigator.clipboard.read();
         for (const clipItem of items) {
           const imgType = clipItem.types.find(t => t.startsWith('image/'));
-          if (imgType) {
-            const blob = await clipItem.getType(imgType);
-            await addImageBlobToForm(blob);
-            return;
-          }
+          if (imgType) { await addImageBlobToForm(await clipItem.getType(imgType)); return; }
         }
-        // Controlla se l'utente ha copiato un testo/link invece dell'immagine
         try {
           const txt = await navigator.clipboard.readText();
-          if (txt && txt.startsWith('http')) {
-            showToast('Hai copiato un link: tieni premuto sulla foto e scegli "Copia immagine"!');
-            return;
-          }
+          if (txt && txt.startsWith('http')) { showToast('Hai copiato un link: tieni premuto sulla foto e scegli "Copia immagine"!'); return; }
         } catch {}
         showToast('Nessuna immagine trovata negli appunti.');
-      } catch (err) {
-        console.warn(err);
-        showToast('Consenti l\'accesso agli appunti (o usa Ctrl+V su PC).');
-      }
+      } catch { showToast('Consenti l\'accesso agli appunti (o usa Ctrl+V su PC).'); }
     }
 
-    // Supporto diretto Ctrl+V quando il modal Nuovo Capo è aperto
     window.addEventListener('paste', async (e) => {
       if (!document.getElementById('itemModal').classList.contains('open')) return;
       const clipItems = e.clipboardData?.items;
@@ -1847,74 +1513,49 @@
       }
     });
 
-    // --- RIMOZIONE SFONDO AI NEL BROWSER (GRATIS & PRIVATA) ---
+    // --- RIMOZIONE SFONDO AI ---
     async function trimAndCompressCutout(blob) {
       const objUrl = URL.createObjectURL(blob);
       try {
         const img = new Image();
         await new Promise((resolve, reject) => { img.onload = resolve; img.onerror = reject; img.src = objUrl; });
-
         const maxDim = 600;
         let w = img.width, h = img.height;
         if (w > maxDim || h > maxDim) {
           if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
           else { w = Math.round((w * maxDim) / h); h = maxDim; }
         }
-
-        const temp = document.createElement('canvas');
-        temp.width = w; temp.height = h;
+        const temp = document.createElement('canvas'); temp.width = w; temp.height = h;
         const tctx = temp.getContext('2d', { willReadFrequently: true });
         tctx.drawImage(img, 0, 0, w, h);
 
-        // Ritaglio automatico dei bordi trasparenti per centrare il capo
         const pixels = tctx.getImageData(0, 0, w, h).data;
         let minX = w, minY = h, maxX = 0, maxY = 0;
-        for (let y = 0; y < h; y++) {
-          for (let x = 0; x < w; x++) {
-            if (pixels[(y * w + x) * 4 + 3] > 20) {
-              if (x < minX) minX = x;
-              if (y < minY) minY = y;
-              if (x > maxX) maxX = x;
-              if (y > maxY) maxY = y;
-            }
+        for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+          if (pixels[(y * w + x) * 4 + 3] > 20) {
+            if (x < minX) minX = x; if (y < minY) minY = y;
+            if (x > maxX) maxX = x; if (y > maxY) maxY = y;
           }
         }
-
         let outCanvas = temp;
         if (maxX > minX && maxY > minY) {
-          const bw = maxX - minX + 1;
-          const bh = maxY - minY + 1;
-          const pad = Math.round(Math.max(bw, bh) * 0.05);
-          outCanvas = document.createElement('canvas');
-          outCanvas.width = bw + pad * 2;
-          outCanvas.height = bh + pad * 2;
+          const bw = maxX - minX + 1, bh = maxY - minY + 1, pad = Math.round(Math.max(bw, bh) * 0.05);
+          outCanvas = document.createElement('canvas'); outCanvas.width = bw + pad * 2; outCanvas.height = bh + pad * 2;
           outCanvas.getContext('2d').drawImage(temp, minX, minY, bw, bh, pad, pad, bw, bh);
         }
-
-        // Prova WebP trasparente (super leggero), fallback PNG trasparente
         let dataUrl = outCanvas.toDataURL('image/webp', 0.84);
-        if (!dataUrl.startsWith('data:image/webp')) {
-          dataUrl = outCanvas.toDataURL('image/png');
-        }
+        if (!dataUrl.startsWith('data:image/webp')) dataUrl = outCanvas.toDataURL('image/png');
         return dataUrl;
-      } finally {
-        URL.revokeObjectURL(objUrl);
-      }
+      } finally { URL.revokeObjectURL(objUrl); }
     }
 
     async function removeBgFromPhoto(idx) {
       if (isRemovingBg || !currentImages[idx]) return;
-      if (IS_LOCAL_PREVIEW) {
-        showToast('La rimozione sfondo AI funziona sulla versione online su GitHub (i browser bloccano l\'IA da file locale).');
-        return;
-      }
+      if (IS_LOCAL_PREVIEW) { showToast('La rimozione sfondo AI funziona sulla versione online su GitHub.'); return; }
 
       isRemovingBg = true;
-      const statusBox = document.getElementById('bgRemoveStatus');
-      const statusTxt = document.getElementById('bgRemoveText');
-      const mainBtn = document.getElementById('aiCutoutMainBtn');
-      statusBox.classList.add('active');
-      if (mainBtn) mainBtn.disabled = true;
+      const statusBox = document.getElementById('bgRemoveStatus'), statusTxt = document.getElementById('bgRemoveText'), mainBtn = document.getElementById('aiCutoutMainBtn');
+      statusBox.classList.add('active'); if (mainBtn) mainBtn.disabled = true;
 
       try {
         if (!bgRemoverFn) {
@@ -1922,56 +1563,39 @@
           const mod = await import('https://esm.sh/@imgly/background-removal@1.4.5');
           bgRemoverFn = mod.removeBackground || mod.default;
         }
-
         statusTxt.textContent = 'Rimozione sfondo AI in corso...';
         const srcBlob = await (await fetch(currentImages[idx])).blob();
         const resultBlob = await bgRemoverFn(srcBlob, {
-          model: 'small',
-          output: { format: 'image/png' },
+          model: 'small', output: { format: 'image/png' },
           progress: (key, current, total) => {
             if (total > 0) {
               const pct = Math.min(99, Math.round((current / total) * 100));
-              statusTxt.textContent = key.includes('fetch')
-                ? `Scaricamento modello AI (${pct}%)...`
-                : `Scontorno del capo (${pct}%)...`;
+              statusTxt.textContent = key.includes('fetch') ? `Scaricamento modello AI (${pct}%)...` : `Scontorno del capo (${pct}%)...`;
             }
           }
         });
-
         statusTxt.textContent = 'Centratura e ottimizzazione...';
         currentImages[idx] = await trimAndCompressCutout(resultBlob);
-        renderFormThumbs();
-        showToast('Sfondo rimosso!');
+        renderFormThumbs(); showToast('Sfondo rimosso!');
       } catch (err) {
-        console.error('AI BG Removal:', err);
-        showToast('Impossibile rimuovere lo sfondo (verifica connessione internet).');
+        console.error('AI BG Removal:', err); showToast('Impossibile rimuovere lo sfondo.');
       } finally {
-        isRemovingBg = false;
-        statusBox.classList.remove('active');
-        if (mainBtn) mainBtn.disabled = false;
+        isRemovingBg = false; statusBox.classList.remove('active'); if (mainBtn) mainBtn.disabled = false;
       }
     }
 
-    // --- SPLASH SCREEN ---
+    // --- SPLASH SCREEN & TUTORIAL ---
     function hideSplashAfterMinTime(callback) {
       if (splashDismissed) { if (callback) callback(); return; }
-      const wait = Math.max(0, 820 - (Date.now() - SPLASH_START));
       setTimeout(() => {
         if (callback) callback();
-        const splash = document.getElementById('splashScreen');
-        splash.classList.add('hidden');
+        const splash = document.getElementById('splashScreen'); splash.classList.add('hidden');
         setTimeout(() => { splash.style.display = 'none'; }, 460);
         splashDismissed = true;
-      }, wait);
+      }, Math.max(0, 820 - (Date.now() - SPLASH_START)));
     }
 
-    // --- TUTORIAL ---
-    function openTutorial(startIdx = 0) {
-      tutIndex = startIdx;
-      renderTutorialSlide();
-      document.getElementById('tutorialModal').classList.add('open');
-    }
-
+    function openTutorial(startIdx = 0) { tutIndex = startIdx; renderTutorialSlide(); document.getElementById('tutorialModal').classList.add('open'); }
     function renderTutorialSlide() {
       const slide = TUTORIAL_SLIDES[tutIndex];
       document.getElementById('tutStepCounter').textContent = `Guida ${tutIndex + 1} / ${TUTORIAL_SLIDES.length}`;
@@ -1985,27 +1609,22 @@
       document.getElementById('tutPrevBtn').style.visibility = tutIndex === 0 ? 'hidden' : 'visible';
       document.getElementById('tutNextBtn').textContent = tutIndex === TUTORIAL_SLIDES.length - 1 ? 'Inizia' : 'Avanti';
     }
-
     function stepTutorial(delta) {
       const next = tutIndex + delta;
       if (next >= TUTORIAL_SLIDES.length) { closeTutorial(); return; }
       if (next >= 0) { tutIndex = next; renderTutorialSlide(); }
     }
-
     function closeTutorial() {
       document.getElementById('tutorialModal').classList.remove('open');
       localStorage.setItem('trama_tutorial_seen', '1');
       if (!IS_LOCAL_PREVIEW && currentUser && !userProfile.tutorialSeen) {
-        userProfile.tutorialSeen = true;
-        profileDoc().set({ tutorialSeen: true }, { merge: true }).catch(() => {});
+        userProfile.tutorialSeen = true; profileDoc().set({ tutorialSeen: true }, { merge: true }).catch(() => {});
       }
     }
-
     function maybeShowFirstTimeTutorial() {
       if (tutorialAutoChecked) return;
       tutorialAutoChecked = true;
-      const seenLocal = localStorage.getItem('trama_tutorial_seen') === '1';
-      const seenCloud = Boolean(userProfile.tutorialSeen);
+      const seenLocal = localStorage.getItem('trama_tutorial_seen') === '1', seenCloud = Boolean(userProfile.tutorialSeen);
       if (IS_LOCAL_PREVIEW || (!seenLocal && !seenCloud)) setTimeout(() => openTutorial(0), 360);
       else if (seenCloud && !seenLocal) localStorage.setItem('trama_tutorial_seen', '1');
     }
@@ -2026,7 +1645,7 @@
       currentUser = { uid: 'preview', displayName: 'Utente Anteprima', email: 'anteprima@trama.demo' };
       userProfile = { displayName: 'Anteprima', sizeTop: 'M', sizeBottom: '48', sizeShoes: '42', preferredStyle: '3' };
       wardrobe = [
-        { id: 'demo_1', brand: 'Massimo Dutti', name: 'Camicia in lino ecrù', category: 'camicie', sizeCode: 'M', material: 'lino', colorHex: '#f5f0e6', colorName: 'Panna / Ecrù', style: 3, season: 'primavera_estate', isFavorite: true, images: [makeDemoSvg('#3f3f46', 'shirt', 'Fronte · Lino'), makeDemoSvg('#27272a', 'shirt', 'Dettaglio')], schemaV3: true, createdAt: Date.now() - 6000 },
+        { id: 'demo_1', brand: 'Massimo Dutti', name: 'Camicia in lino ecrù', category: 'camicie', sizeCode: 'M', material: 'lino', colorHex: '#f5f0e6', colorName: 'Panna / Ecrù', style: 3, season: 'primavera_estate', isFavorite: true, images: [makeDemoSvg('#3f3f46', 'shirt', '1 · Fronte'), makeDemoSvg('#27272a', 'shirt', '2 · Dettaglio'), makeDemoSvg('#18181b', 'shirt', '3 · Indossata')], schemaV3: true, createdAt: Date.now() - 6000 },
         { id: 'demo_2', brand: 'COS', name: 'Chino blu navy', category: 'pantaloni', sizeCode: '48', material: 'cotone', colorHex: '#1e3a8a', colorName: 'Blu Navy', style: 3, season: 'tutte', isFavorite: true, images: [makeDemoSvg('#1e3a8a', 'pants', 'Chino Navy'), makeDemoSvg('#172554', 'pants', 'Retro')], schemaV3: true, createdAt: Date.now() - 5000 },
         { id: 'demo_3', brand: 'Zara', name: 'Bomber verde oliva', category: 'giubbotti', sizeCode: 'L', material: 'sintetico', colorHex: '#4d5d2b', colorName: 'Verde Oliva', style: 3, season: 'mezza', isFavorite: false, images: [makeDemoSvg('#3f6212', 'jacket', 'Bomber Oliva')], schemaV3: true, createdAt: Date.now() - 4000 },
         { id: 'demo_4', brand: 'Nike', name: 'Sneakers minimal bianche', category: 'sneakers', sizeCode: '42', material: 'pelle', colorHex: '#ffffff', colorName: 'Bianco', style: 3, season: 'tutte', isFavorite: true, images: [makeDemoSvg('#52525b', 'shoe', 'Sneakers')], schemaV3: true, createdAt: Date.now() - 3000 },
@@ -2035,9 +1654,7 @@
       ];
 
       hideSplashAfterMinTime(() => {
-        showAppForUser(currentUser);
-        renderProfileUI(); updateBadge(); renderWardrobe(); renderSavedOutfits();
-        maybeShowFirstTimeTutorial();
+        showAppForUser(currentUser); renderProfileUI(); updateBadge(); renderWardrobe(); renderSavedOutfits(); maybeShowFirstTimeTutorial();
       });
     }
 
@@ -2049,14 +1666,12 @@
       txt.textContent = isSyncing ? 'Salvo...' : label;
       badge.className = isSyncing ? 'sync-indicator syncing' : 'sync-indicator';
     }
-
     function clothesCol() { return fs.collection('users').doc(currentUser.uid).collection('clothes'); }
     function outfitsCol() { return fs.collection('users').doc(currentUser.uid).collection('outfits'); }
     function profileDoc() { return fs.collection('users').doc(currentUser.uid).collection('profile').doc('info'); }
 
     function initFirebaseApp() {
       if (IS_LOCAL_PREVIEW) { startLocalPreviewMode(); return; }
-
       firebase.initializeApp(firebaseConfig);
       auth = firebase.auth(); fs = firebase.firestore();
       auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(() => {});
@@ -2111,10 +1726,7 @@
         updateBadge(); renderWardrobe();
         if (detailState.itemId) renderDetailModal();
         setSyncStatus(false);
-      }, (err) => {
-        console.error(err);
-        if (err.code === 'permission-denied') showToast('Accesso bloccato dalle regole Firestore.');
-      });
+      }, (err) => { console.error(err); if (err.code === 'permission-denied') showToast('Accesso bloccato dalle regole Firestore.'); });
 
       unsubOutfits = outfitsCol().onSnapshot((snap) => {
         savedOutfits = snap.docs.map(doc => doc.data());
@@ -2142,7 +1754,6 @@
         const genStyle = document.getElementById('genStyle');
         if (genStyle) genStyle.value = String(userProfile.preferredStyle);
       }
-
       const badges = [];
       if (userProfile.sizeTop) badges.push(`Sopra: ${userProfile.sizeTop}`);
       if (userProfile.sizeBottom) badges.push(`Pantaloni: ${userProfile.sizeBottom}`);
@@ -2205,8 +1816,7 @@
     }
 
     function updateSizeLivePreview() {
-      const catId = document.getElementById('itemCategory').value;
-      const code = document.getElementById('itemSize').value;
+      const catId = document.getElementById('itemCategory').value, code = document.getElementById('itemSize').value;
       const wrap = document.getElementById('sizePreviewWrap'), box = document.getElementById('sizeLivePreview');
       if (!code) { wrap.style.display = 'none'; box.innerHTML = ''; return; }
       const info = getSizeInfo({ category: catId, sizeCode: code });
@@ -2221,7 +1831,6 @@
       const style = getStyleInfo(item.style), season = getSeasonLabel(item.season);
       const mat = item.material && item.material !== 'non_spec' ? getMaterialLabel(item.material) : null;
       const sizeInfo = getSizeInfo(item);
-
       const lines = [`*${item.name}*`];
       if (item.brand) lines.push(`• Marca: ${item.brand}`);
       lines.push(`• Categoria: ${cat.label}`);
@@ -2237,8 +1846,7 @@
     async function dataUrlToJpegFile(dataUrl, filename) {
       const img = new Image();
       await new Promise((resolve, reject) => { img.onload = resolve; img.onerror = reject; img.src = dataUrl; });
-      const canvas = document.createElement('canvas');
-      canvas.width = img.width || 600; canvas.height = img.height || 750;
+      const canvas = document.createElement('canvas'); canvas.width = img.width || 600; canvas.height = img.height || 750;
       const ctx = canvas.getContext('2d');
       ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, canvas.width, canvas.height);
       ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
@@ -2250,19 +1858,14 @@
       if (event) event.stopPropagation();
       const item = wardrobe.find(w => String(w.id) === String(itemId));
       if (!item) return;
-
       const text = buildShareText(item), imgs = getItemImages(item);
       if (navigator.share) {
         try {
           const files = [], slug = item.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 24) || 'capo';
           for (let i = 0; i < imgs.length; i++) files.push(await dataUrlToJpegFile(imgs[i], `${slug}-${i + 1}.jpg`));
-          if (navigator.canShare && navigator.canShare({ files })) {
-            await navigator.share({ files, title: item.name, text });
-            return;
-          }
+          if (navigator.canShare && navigator.canShare({ files })) { await navigator.share({ files, title: item.name, text }); return; }
         } catch (err) { if (err && err.name === 'AbortError') return; }
       }
-
       shareState = { item, text };
       document.getElementById('sharePreviewText').textContent = text;
       document.getElementById('shareModal').classList.add('open');
@@ -2283,19 +1886,17 @@
       showToast(imgs.length > 1 ? `${imgs.length} foto scaricate` : 'Foto scaricata');
     }
 
-    // --- SCHEDA DETTAGLIO CAPO ---
+    // --- DETTAGLIO CAPO ---
     function openDetailModal(itemId) {
       const item = wardrobe.find(w => String(w.id) === String(itemId));
       if (!item) return;
-      detailState = { itemId: item.id, index: 0 };
-      renderDetailModal();
+      detailState = { itemId: item.id, index: 0 }; renderDetailModal();
       document.getElementById('detailModal').classList.add('open');
     }
 
     function renderDetailModal() {
       const item = wardrobe.find(w => String(w.id) === String(detailState.itemId));
       if (!item) { closeDetailModal(); return; }
-
       const imgs = getItemImages(item), idx = Math.min(detailState.index, Math.max(0, imgs.length - 1));
       detailState.index = idx;
 
@@ -2362,30 +1963,19 @@
 
     // --- FILTRI ---
     function toggleFiltersPanel() { document.getElementById('subFiltersPanel').classList.toggle('open'); }
-
     function updateFilterBadgeUI() {
       const ids = ['filterExactCategory', 'filterUsage', 'filterStyle', 'filterSeason', 'filterMaterial', 'filterColor'];
       let activeCount = ids.filter(id => document.getElementById(id).value !== 'all').length;
       if (document.getElementById('filterSearch').value.trim()) activeCount++;
       const btn = document.getElementById('filterToggleBtn'), resetRow = document.getElementById('resetFiltersRow');
-
-      if (activeCount > 0) {
-        btn.innerHTML = `${iconSvg('sliders', 13)} <span>${activeCount}</span>`;
-        btn.classList.add('has-active'); resetRow.style.display = 'flex';
-      } else {
-        btn.innerHTML = `${iconSvg('sliders', 13)}`;
-        btn.classList.remove('has-active'); resetRow.style.display = 'none';
-      }
+      if (activeCount > 0) { btn.innerHTML = `${iconSvg('sliders', 13)} <span>${activeCount}</span>`; btn.classList.add('has-active'); resetRow.style.display = 'flex'; }
+      else { btn.innerHTML = `${iconSvg('sliders', 13)}`; btn.classList.remove('has-active'); resetRow.style.display = 'none'; }
     }
-
     function onSubFilterChange() { updateFilterBadgeUI(); renderWardrobe(); }
-
     function resetAllFilters() {
       document.getElementById('filterSearch').value = '';
-      ['filterExactCategory', 'filterUsage', 'filterStyle', 'filterSeason', 'filterMaterial', 'filterColor']
-        .forEach(id => { document.getElementById(id).value = 'all'; });
-      activeMacroFilter = 'all';
-      renderMacroPills(); updateFilterBadgeUI(); renderWardrobe();
+      ['filterExactCategory', 'filterUsage', 'filterStyle', 'filterSeason', 'filterMaterial', 'filterColor'].forEach(id => { document.getElementById(id).value = 'all'; });
+      activeMacroFilter = 'all'; renderMacroPills(); updateFilterBadgeUI(); renderWardrobe();
     }
 
     // --- DIALOGHI ---
@@ -2395,12 +1985,10 @@
         document.getElementById('confirmTitle').textContent = title;
         document.getElementById('confirmMessage').textContent = message;
         const okBtn = document.getElementById('confirmOkBtn');
-        okBtn.textContent = okText;
-        okBtn.className = isDanger ? 'btn btn-danger-solid btn-sm' : 'btn btn-primary btn-sm';
+        okBtn.textContent = okText; okBtn.className = isDanger ? 'btn btn-danger-solid btn-sm' : 'btn btn-primary btn-sm';
         document.getElementById('confirmModal').classList.add('open');
       });
     }
-
     function resolveConfirm(result) {
       document.getElementById('confirmModal').classList.remove('open');
       if (_confirmResolver) { const res = _confirmResolver; _confirmResolver = null; res(result); }
@@ -2409,10 +1997,7 @@
     // --- NORMALIZZAZIONE & COLORI ---
     function normalizeItem(raw) {
       const item = { ...raw };
-      if (!item.schemaV3) {
-        const legacyStyleMap = { 1: 1, 2: 2, 3: 4, 4: 5 };
-        item.style = legacyStyleMap[item.style] || Number(item.style) || 2;
-      }
+      if (!item.schemaV3) { const legacyStyleMap = { 1: 1, 2: 2, 3: 4, 4: 5 }; item.style = legacyStyleMap[item.style] || Number(item.style) || 2; }
       if (typeof item.isFavorite !== 'boolean') item.isFavorite = false;
       if (!item.material) item.material = 'non_spec';
       if (!item.sizeCode) item.sizeCode = '';
@@ -2430,63 +2015,39 @@
       let clean = hex.replace('#', '').trim();
       if (clean.length === 3) clean = clean.split('').map(c => c + c).join('');
       const num = parseInt(clean, 16);
-      if (isNaN(num)) return { r: 128, g: 128, b: 128 };
-      return { r: (num >> 16) & 255, g: (num >> 8) & 255, b: num & 255 };
+      return isNaN(num) ? { r: 128, g: 128, b: 128 } : { r: (num >> 16) & 255, g: (num >> 8) & 255, b: num & 255 };
     }
-
-    function rgbToHex(r, g, b) {
-      return '#' + [r, g, b].map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join('');
-    }
-
+    function rgbToHex(r, g, b) { return '#' + [r, g, b].map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join(''); }
     function rgbToHsl(r, g, b) {
       r /= 255; g /= 255; b /= 255;
       const max = Math.max(r, g, b), min = Math.min(r, g, b);
       let h = 0, s = 0, l = (max + min) / 2;
       if (max !== min) {
-        const d = max - min;
-        s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
-        switch (max) {
-          case r: h = (g - b) / d + (g < b ? 6 : 0); break;
-          case g: h = (b - r) / d + 2; break;
-          case b: h = (r - g) / d + 4; break;
-        }
+        const d = max - min; s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+        switch (max) { case r: h = (g - b) / d + (g < b ? 6 : 0); break; case g: h = (b - r) / d + 2; break; case b: h = (r - g) / d + 4; break; }
         h /= 6;
       }
       return { h: Math.round(h * 360), s: Math.round(s * 100), l: Math.round(l * 100) };
     }
 
     function analyzeColor(hex) {
-      const { r, g, b } = hexToRgb(hex);
-      const { h, s, l } = rgbToHsl(r, g, b);
+      const { r, g, b } = hexToRgb(hex), { h, s, l } = rgbToHsl(r, g, b);
       let label = 'Personalizzato', group = 'grigio', neutral = false;
       if (l <= 14) { label = 'Nero'; group = 'nero'; neutral = true; }
       else if (l >= 91 && s <= 25) { label = 'Bianco'; group = 'bianco'; neutral = true; }
       else if (s <= 13) { label = l < 38 ? 'Grigio scuro' : (l > 70 ? 'Grigio chiaro' : 'Grigio'); group = 'grigio'; neutral = true; }
-      else if (h >= 20 && h <= 52 && s <= 46 && l >= 48) {
-        label = l > 82 ? 'Panna / Ecrù' : (s < 24 ? 'Tortora' : 'Beige / Cammello');
-        group = l > 82 ? 'bianco' : 'beige'; neutral = true;
-      } else if (h >= 12 && h <= 42 && l < 48) { label = l < 25 ? 'Marrone scuro' : 'Marrone'; group = 'marrone'; neutral = false; }
+      else if (h >= 20 && h <= 52 && s <= 46 && l >= 48) { label = l > 82 ? 'Panna / Ecrù' : (s < 24 ? 'Tortora' : 'Beige / Cammello'); group = l > 82 ? 'bianco' : 'beige'; neutral = true; }
+      else if (h >= 12 && h <= 42 && l < 48) { label = l < 25 ? 'Marrone scuro' : 'Marrone'; group = 'marrone'; neutral = false; }
       else if (h >= 200 && h <= 250) {
         group = 'blu';
-        if (l <= 30) { label = 'Blu Navy'; neutral = true; }
-        else if (s <= 48 && l <= 60) { label = 'Blu Denim'; neutral = true; }
-        else if (l >= 65) label = 'Azzurro';
-        else label = 'Blu';
+        if (l <= 30) { label = 'Blu Navy'; neutral = true; } else if (s <= 48 && l <= 60) { label = 'Blu Denim'; neutral = true; }
+        else if (l >= 65) label = 'Azzurro'; else label = 'Blu';
       } else if (h >= 165 && h < 200) { group = h > 182 ? 'blu' : 'verde'; label = l < 40 ? 'Ottanio' : 'Verde acqua'; }
-      else if (h >= 75 && h < 165) {
-        group = 'verde';
-        if (s <= 32) label = 'Verde Salvia';
-        else if (h < 105 && l < 45) label = 'Verde Oliva';
-        else label = l < 35 ? 'Verde bosco' : 'Verde';
-      } else if (h >= 42 && h < 75) { group = 'giallo'; label = l < 50 ? 'Senape / Ocra' : 'Giallo'; }
+      else if (h >= 75 && h < 165) { group = 'verde'; if (s <= 32) label = 'Verde Salvia'; else if (h < 105 && l < 45) label = 'Verde Oliva'; else label = l < 35 ? 'Verde bosco' : 'Verde'; }
+      else if (h >= 42 && h < 75) { group = 'giallo'; label = l < 50 ? 'Senape / Ocra' : 'Giallo'; }
       else if (h >= 12 && h < 42 && l >= 48) { group = 'giallo'; label = s > 60 ? 'Arancione' : 'Terracotta'; }
-      else if (h >= 335 || h < 12) {
-        if (l < 38) { label = 'Bordeaux'; group = 'rosso'; }
-        else if (l >= 65 && s <= 75) { label = 'Rosa'; group = 'rosa'; }
-        else { label = 'Rosso'; group = 'rosso'; }
-      } else if (h >= 250 && h < 335) {
-        group = 'rosa'; label = h > 295 ? 'Rosa / Fucsia' : (l > 65 ? 'Lilla' : 'Viola');
-      }
+      else if (h >= 335 || h < 12) { if (l < 38) { label = 'Bordeaux'; group = 'rosso'; } else if (l >= 65 && s <= 75) { label = 'Rosa'; group = 'rosa'; } else { label = 'Rosso'; group = 'rosso'; } }
+      else if (h >= 250 && h < 335) { group = 'rosa'; label = h > 295 ? 'Rosa / Fucsia' : (l > 65 ? 'Lilla' : 'Viola'); }
       return { h, s, l, label, group, neutral };
     }
 
@@ -2512,19 +2073,12 @@
         itemCatSel.appendChild(og1); filterCatSel.appendChild(og2);
       });
 
-      const itemStyleSel = document.getElementById('itemStyle'), filterStyleSel = document.getElementById('filterStyle');
-      const genStyleSel = document.getElementById('genStyle'), profStyleSel = document.getElementById('profPreferredStyle');
-      STYLES.forEach(s => {
-        itemStyleSel.add(new Option(s.label, s.id)); filterStyleSel.add(new Option(s.label, s.id));
-        genStyleSel.add(new Option(s.label, s.id)); profStyleSel.add(new Option(s.label, s.id));
-      });
+      const itemStyleSel = document.getElementById('itemStyle'), filterStyleSel = document.getElementById('filterStyle'), genStyleSel = document.getElementById('genStyle'), profStyleSel = document.getElementById('profPreferredStyle');
+      STYLES.forEach(s => { itemStyleSel.add(new Option(s.label, s.id)); filterStyleSel.add(new Option(s.label, s.id)); genStyleSel.add(new Option(s.label, s.id)); profStyleSel.add(new Option(s.label, s.id)); });
       itemStyleSel.value = '2';
 
       const itemSeasonSel = document.getElementById('itemSeason'), filterSeasonSel = document.getElementById('filterSeason'), genSeasonSel = document.getElementById('genSeason');
-      SEASONS.forEach(s => {
-        itemSeasonSel.add(new Option(s.label, s.id)); filterSeasonSel.add(new Option(s.label, s.id));
-        if (s.id !== 'tutte') genSeasonSel.add(new Option(s.label, s.id));
-      });
+      SEASONS.forEach(s => { itemSeasonSel.add(new Option(s.label, s.id)); filterSeasonSel.add(new Option(s.label, s.id)); if (s.id !== 'tutte') genSeasonSel.add(new Option(s.label, s.id)); });
       genSeasonSel.value = 'mezza';
 
       const itemMatSel = document.getElementById('itemMaterial'), filterMatSel = document.getElementById('filterMaterial');
@@ -2540,30 +2094,15 @@
     }
 
     function updateBadge() { document.getElementById('totalCountBadge').textContent = `· ${wardrobe.length}`; }
-
     function renderPresetSwatches() {
-      document.getElementById('presetSwatches').innerHTML = PRESET_COLORS.map(c => `
-        <button type="button" class="swatch-btn" title="${c.label}" style="background:${c.hex}"
-          onclick="selectPresetColor('${c.hex}', '${c.label}')"></button>
-      `).join('');
+      document.getElementById('presetSwatches').innerHTML = PRESET_COLORS.map(c => `<button type="button" class="swatch-btn" title="${c.label}" style="background:${c.hex}" onclick="selectPresetColor('${c.hex}', '${c.label}')"></button>`).join('');
     }
-
     function selectPresetColor(hex, label) { document.getElementById('itemColorHex').value = hex; document.getElementById('itemColorName').value = label; }
     function onManualColorPick(hex) { document.getElementById('itemColorName').value = analyzeColor(hex).label; }
-
     function renderMacroPills() {
-      document.getElementById('macroCategoryFilters').innerHTML = MACRO_GROUPS.map(mg => `
-        <button type="button" class="pill ${mg.id === activeMacroFilter ? 'active' : ''}" onclick="setMacroFilter('${mg.id}')">
-          ${mg.icon ? iconSvg(mg.icon, 12) : ''}<span>${mg.label}</span>
-        </button>
-      `).join('');
+      document.getElementById('macroCategoryFilters').innerHTML = MACRO_GROUPS.map(mg => `<button type="button" class="pill ${mg.id === activeMacroFilter ? 'active' : ''}" onclick="setMacroFilter('${mg.id}')">${mg.icon ? iconSvg(mg.icon, 12) : ''}<span>${mg.label}</span></button>`).join('');
     }
-
-    function setMacroFilter(macroId) {
-      activeMacroFilter = macroId; document.getElementById('filterExactCategory').value = 'all';
-      updateFilterBadgeUI(); renderMacroPills(); renderWardrobe();
-    }
-
+    function setMacroFilter(macroId) { activeMacroFilter = macroId; document.getElementById('filterExactCategory').value = 'all'; updateFilterBadgeUI(); renderMacroPills(); renderWardrobe(); }
     function switchView(viewId, btnEl) {
       document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
       document.getElementById(`view-${viewId}`).classList.add('active');
@@ -2578,14 +2117,9 @@
       if (!currentUser) return;
       const item = wardrobe.find(w => String(w.id) === String(itemId));
       if (!item) return;
-
       const updated = { ...item, isFavorite: !item.isFavorite, schemaV3: true };
-      if (IS_LOCAL_PREVIEW) {
-        wardrobe = wardrobe.map(w => String(w.id) === String(itemId) ? updated : w);
-        renderWardrobe(); if (detailState.itemId) renderDetailModal();
-      } else {
-        setSyncStatus(true); await clothesCol().doc(String(updated.id)).set(updated); setSyncStatus(false);
-      }
+      if (IS_LOCAL_PREVIEW) { wardrobe = wardrobe.map(w => String(w.id) === String(itemId) ? updated : w); renderWardrobe(); if (detailState.itemId) renderDetailModal(); }
+      else { setSyncStatus(true); await clothesCol().doc(String(updated.id)).set(updated); setSyncStatus(false); }
       showToast(updated.isFavorite ? 'Aggiunto ai preferiti' : 'Rimosso dai preferiti');
     }
 
@@ -2620,7 +2154,6 @@
         grid.innerHTML = `<div class="empty-state"><div class="empty-icon-circle">${iconSvg('hanger', 22)}</div><h3>Il tuo armadio è vuoto</h3><p>Aggiungi vestiti, scarpe, cinture o borse, oppure importa il backup nella scheda Account.</p><button type="button" class="btn btn-primary btn-sm" onclick="openModal()">${iconSvg('plus', 14)} <span>Nuovo Capo</span></button></div>`;
         return;
       }
-
       if (!filtered.length) {
         grid.style.display = 'block';
         grid.innerHTML = `<div class="empty-state"><div class="empty-icon-circle">${iconSvg('sliders', 20)}</div><h3>Nessun capo trovato</h3><p>Modifica o azzera i filtri attivi.</p><button type="button" class="btn btn-outline btn-sm" onclick="resetAllFilters()">Azzera filtri</button></div>`;
@@ -2662,7 +2195,7 @@
       applyMobileCols();
     }
 
-    // --- UPLOAD & COMPRESSIONE ---
+    // --- UPLOAD SEQUENZIALE, COMPRESSIONE & RIORDINO FOTO ---
     function compressImageDataUrl(src, maxDim = 680, quality = 0.72) {
       return new Promise((resolve) => {
         const img = new Image();
@@ -2672,17 +2205,14 @@
             if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
             else { w = Math.round((w * maxDim) / h); h = maxDim; }
           }
-          const canvas = document.createElement('canvas');
-          canvas.width = w; canvas.height = h;
+          const canvas = document.createElement('canvas'); canvas.width = w; canvas.height = h;
           const ctx = canvas.getContext('2d');
-          // Preserva trasparenza per PNG/WebP già scontornati
           if (src.startsWith('data:image/png') || src.startsWith('data:image/webp')) {
             ctx.drawImage(img, 0, 0, w, h);
             let out = canvas.toDataURL('image/webp', 0.82);
             resolve(out.startsWith('data:image/webp') ? out : canvas.toDataURL('image/png'));
           } else {
-            ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h);
-            ctx.drawImage(img, 0, 0, w, h);
+            ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h); ctx.drawImage(img, 0, 0, w, h);
             resolve(canvas.toDataURL('image/jpeg', quality));
           }
         };
@@ -2690,53 +2220,100 @@
       });
     }
 
-    function handleImagesUpload(event) {
+    async function handleImagesUpload(event) {
       const files = Array.from(event.target.files);
-      if (!files.length) return;
-      files.forEach(file => {
-        const reader = new FileReader();
-        reader.onload = async (e) => {
-          currentImages.push(await compressImageDataUrl(e.target.result, 680, 0.72));
-          renderFormThumbs();
-        };
-        reader.readAsDataURL(file);
-      });
       event.target.value = '';
+      if (!files.length) return;
+      for (const file of files) {
+        const rawUrl = await new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result);
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+        currentImages.push(await compressImageDataUrl(rawUrl, 680, 0.72));
+        renderFormThumbs();
+      }
+    }
+
+    function movePhoto(idx, delta) {
+      const target = idx + delta;
+      if (target < 0 || target >= currentImages.length) return;
+      const [moved] = currentImages.splice(idx, 1);
+      currentImages.splice(target, 0, moved);
+      renderFormThumbs();
+    }
+
+    function removeFormPhoto(idx) {
+      currentImages.splice(idx, 1);
+      renderFormThumbs();
+    }
+
+    // Drag & Drop su PC
+    function onThumbDragStart(e, idx) {
+      dragSrcIdx = idx;
+      e.dataTransfer.effectAllowed = 'move';
+      e.currentTarget.classList.add('dragging');
+    }
+    function onThumbDragOver(e) {
+      e.preventDefault();
+      e.dataTransfer.dropEffect = 'move';
+      e.currentTarget.classList.add('drag-over');
+    }
+    function onThumbDragLeave(e) {
+      e.currentTarget.classList.remove('drag-over');
+    }
+    function onThumbDrop(e, targetIdx) {
+      e.preventDefault();
+      e.currentTarget.classList.remove('drag-over');
+      if (dragSrcIdx === null || dragSrcIdx === targetIdx) return;
+      const [moved] = currentImages.splice(dragSrcIdx, 1);
+      currentImages.splice(targetIdx, 0, moved);
+      dragSrcIdx = null;
+      renderFormThumbs();
+    }
+    function onThumbDragEnd(e) {
+      e.currentTarget.classList.remove('dragging');
+      dragSrcIdx = null;
     }
 
     function renderFormThumbs() {
       const grid = document.getElementById('photoThumbsGrid');
       const samplerBtn = document.getElementById('openSamplerBtn');
       const aiBar = document.getElementById('aiCutoutBar');
+      const hint = document.getElementById('photoOrderHint');
 
       if (!currentImages.length) {
         grid.style.display = 'none'; grid.innerHTML = '';
-        aiBar.classList.remove('visible');
+        aiBar.classList.remove('visible'); hint.classList.remove('visible');
         samplerBtn.disabled = true; samplerBtn.style.opacity = '0.5';
         return;
       }
 
       samplerBtn.disabled = false; samplerBtn.style.opacity = '1';
       aiBar.classList.add('visible');
+      hint.classList.toggle('visible', currentImages.length > 1);
       grid.style.display = 'grid';
+
+      const multi = currentImages.length > 1;
       grid.innerHTML = currentImages.map((src, idx) => `
-        <div class="thumb-tile ${idx === 0 ? 'is-cover' : ''}">
-          ${idx === 0 ? '<span class="cover-pill">Cover</span>' : ''}
+        <div class="thumb-tile ${idx === 0 ? 'is-cover' : ''}"
+          draggable="${multi}"
+          ${multi ? `ondragstart="onThumbDragStart(event, ${idx})" ondragover="onThumbDragOver(event)" ondragleave="onThumbDragLeave(event)" ondrop="onThumbDrop(event, ${idx})" ondragend="onThumbDragEnd(event)"` : ''}>
+          <span class="thumb-order-pill">${idx === 0 ? 'Cover' : idx + 1}</span>
+          <button type="button" class="thumb-del-btn" title="Elimina foto" onclick="removeFormPhoto(${idx})">${iconSvg('close', 11)}</button>
           <img src="${src}" alt="Foto ${idx + 1}" />
           <div class="thumb-actions">
-            ${idx !== 0 ? `<button type="button" class="thumb-btn" title="Imposta principale" onclick="setCoverPhoto(${idx})">${iconSvg('star', 12)}</button>` : ''}
+            ${idx > 0 ? `<button type="button" class="thumb-btn" title="Sposta prima" onclick="movePhoto(${idx}, -1)">${iconSvg('chevronLeft', 13)}</button>` : ''}
             <button type="button" class="thumb-btn" title="Rimuovi sfondo AI" onclick="removeBgFromPhoto(${idx})">${iconSvg('wand', 12)}</button>
             <button type="button" class="thumb-btn" title="Campiona colore" onclick="openColorSampler(${idx})">${iconSvg('pipette', 12)}</button>
-            <button type="button" class="thumb-btn" title="Elimina foto" onclick="removeFormPhoto(${idx})">${iconSvg('close', 12)}</button>
+            ${idx < currentImages.length - 1 ? `<button type="button" class="thumb-btn" title="Sposta dopo" onclick="movePhoto(${idx}, 1)">${iconSvg('chevronRight', 13)}</button>` : ''}
           </div>
         </div>
       `).join('');
     }
 
-    function setCoverPhoto(idx) { const [c] = currentImages.splice(idx, 1); currentImages.unshift(c); renderFormThumbs(); }
-    function removeFormPhoto(idx) { currentImages.splice(idx, 1); renderFormThumbs(); }
-
-    // --- CAMPIONATORE (IGNORA PIXEL TRASPARENTI DELLO SCONTORNO) ---
+    // --- CAMPIONATORE ---
     function openColorSampler(photoIdx = 0) {
       if (!currentImages.length) { showToast('Carica prima una foto.'); return; }
       samplerState.photoIdx = Math.min(photoIdx, currentImages.length - 1);
@@ -2745,64 +2322,44 @@
       renderSamplerTabs(); drawSamplerCanvas();
       document.getElementById('samplerModal').classList.add('open');
     }
-
     function renderSamplerTabs() {
       const tabs = document.getElementById('samplerPhotoTabs');
-      tabs.innerHTML = currentImages.length > 1
-        ? currentImages.map((src, i) => `<img src="${src}" class="${i === samplerState.photoIdx ? 'active' : ''}" onclick="switchSamplerPhoto(${i})" />`).join('') : '';
+      tabs.innerHTML = currentImages.length > 1 ? currentImages.map((src, i) => `<img src="${src}" class="${i === samplerState.photoIdx ? 'active' : ''}" onclick="switchSamplerPhoto(${i})" />`).join('') : '';
     }
-
     function switchSamplerPhoto(idx) { samplerState.photoIdx = idx; renderSamplerTabs(); drawSamplerCanvas(); }
-
     function drawSamplerCanvas() {
-      const canvas = document.getElementById('samplerCanvas');
-      const ctx = canvas.getContext('2d', { willReadFrequently: true });
-      const img = new Image();
+      const canvas = document.getElementById('samplerCanvas'), ctx = canvas.getContext('2d', { willReadFrequently: true }), img = new Image();
       img.onload = () => { canvas.width = img.width; canvas.height = img.height; ctx.clearRect(0, 0, canvas.width, canvas.height); ctx.drawImage(img, 0, 0); };
       img.src = currentImages[samplerState.photoIdx];
     }
-
     function sampleCanvasAt(clientX, clientY) {
-      const canvas = document.getElementById('samplerCanvas');
-      const rect = canvas.getBoundingClientRect();
+      const canvas = document.getElementById('samplerCanvas'), rect = canvas.getBoundingClientRect();
       if (!rect.width || !rect.height) return;
-      const x = Math.floor((clientX - rect.left) * (canvas.width / rect.width));
-      const y = Math.floor((clientY - rect.top) * (canvas.height / rect.height));
+      const x = Math.floor((clientX - rect.left) * (canvas.width / rect.width)), y = Math.floor((clientY - rect.top) * (canvas.height / rect.height));
       if (x < 0 || y < 0 || x >= canvas.width || y >= canvas.height) return;
-
-      const ctx = canvas.getContext('2d', { willReadFrequently: true });
-      const r = 2, x0 = Math.max(0, x - r), y0 = Math.max(0, y - r);
+      const ctx = canvas.getContext('2d', { willReadFrequently: true }), r = 2, x0 = Math.max(0, x - r), y0 = Math.max(0, y - r);
       const data = ctx.getImageData(x0, y0, Math.min(canvas.width - x0, 5), Math.min(canvas.height - y0, 5)).data;
       let rS = 0, gS = 0, bS = 0, c = 0;
-      for (let i = 0; i < data.length; i += 4) {
-        if (data[i + 3] < 50) continue; // Salta sfondo trasparente
-        rS += data[i]; gS += data[i + 1]; bS += data[i + 2]; c++;
-      }
-      if (c === 0) { showToast('Tocca direttamente il capo, non lo sfondo trasparente.'); return; }
+      for (let i = 0; i < data.length; i += 4) { if (data[i + 3] < 50) continue; rS += data[i]; gS += data[i + 1]; bS += data[i + 2]; c++; }
+      if (!c) { showToast('Tocca direttamente il capo, non lo sfondo trasparente.'); return; }
       const hex = rgbToHex(rS / c, gS / c, bS / c);
       updateSamplerDisplay(hex, analyzeColor(hex).label);
     }
-
     function updateSamplerDisplay(hex, name) {
       samplerState.hex = hex; samplerState.name = name;
       document.getElementById('samplerPreviewSwatch').style.background = hex;
       document.getElementById('samplerColorLabel').textContent = name;
       document.getElementById('samplerHexLabel').textContent = hex.toUpperCase();
     }
-
     function confirmSampledColor() {
       document.getElementById('itemColorHex').value = samplerState.hex;
       document.getElementById('itemColorName').value = samplerState.name;
       closeSampler(); showToast(`Colore "${samplerState.name}" applicato`);
     }
-
     function closeSampler() { document.getElementById('samplerModal').classList.remove('open'); }
-
     const samplerCanvasEl = document.getElementById('samplerCanvas');
     samplerCanvasEl.addEventListener('click', (e) => sampleCanvasAt(e.clientX, e.clientY));
-    samplerCanvasEl.addEventListener('touchstart', (e) => {
-      if (e.touches.length > 0) sampleCanvasAt(e.touches[0].clientX, e.touches[0].clientY);
-    }, { passive: true });
+    samplerCanvasEl.addEventListener('touchstart', (e) => { if (e.touches.length > 0) sampleCanvasAt(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
 
     // --- MODAL AGGIUNGI / MODIFICA ---
     function openModal(itemId = null) {
@@ -2829,10 +2386,7 @@
         currentImages = [...getItemImages(item)];
       } else {
         document.getElementById('modalTitle').textContent = 'Nuovo capo';
-        const defaultCat = activeMacroFilter === 'shoes' ? 'sneakers'
-          : activeMacroFilter === 'bags' ? 'zaino'
-          : activeMacroFilter === 'belts' ? 'cintura_casual'
-          : 'tshirt';
+        const defaultCat = activeMacroFilter === 'shoes' ? 'sneakers' : activeMacroFilter === 'bags' ? 'zaino' : activeMacroFilter === 'belts' ? 'cintura_casual' : 'tshirt';
         document.getElementById('itemBrand').value = '';
         document.getElementById('itemCategory').value = defaultCat;
         refreshSizeOptions('');
@@ -2878,8 +2432,7 @@
       if (IS_LOCAL_PREVIEW) {
         if (existing) wardrobe = wardrobe.map(w => String(w.id) === String(item.id) ? item : w);
         else wardrobe.unshift(item);
-        closeModal(); updateBadge(); renderWardrobe(); showToast('Salvato in anteprima');
-        return;
+        closeModal(); updateBadge(); renderWardrobe(); showToast('Salvato in anteprima'); return;
       }
 
       if (JSON.stringify(item).length > 900000) {
@@ -2891,32 +2444,19 @@
 
       const submitBtn = document.getElementById('saveItemSubmitBtn');
       submitBtn.disabled = true; setSyncStatus(true);
-      try {
-        await clothesCol().doc(String(item.id)).set(item);
-        closeModal(); showToast(editId ? 'Capo aggiornato' : 'Capo salvato');
-      } catch (err) {
-        console.error(err); showToast('Errore salvataggio.');
-      } finally {
-        submitBtn.disabled = false; setSyncStatus(false);
-      }
+      try { await clothesCol().doc(String(item.id)).set(item); closeModal(); showToast(editId ? 'Capo aggiornato' : 'Capo salvato'); }
+      catch (err) { console.error(err); showToast('Errore salvataggio.'); }
+      finally { submitBtn.disabled = false; setSyncStatus(false); }
     }
 
     async function deleteItem(id) {
       if (!currentUser) return;
       const confirmed = await showConfirmModal('Elimina capo', 'Vuoi eliminare questo capo dal tuo armadio?', 'Elimina', true);
       if (!confirmed) return;
-
       if (detailState.itemId && String(detailState.itemId) === String(id)) closeDetailModal();
-
-      if (IS_LOCAL_PREVIEW) {
-        wardrobe = wardrobe.filter(i => String(i.id) !== String(id));
-        updateBadge(); renderWardrobe(); showToast('Capo rimosso'); return;
-      }
-
+      if (IS_LOCAL_PREVIEW) { wardrobe = wardrobe.filter(i => String(i.id) !== String(id)); updateBadge(); renderWardrobe(); showToast('Capo rimosso'); return; }
       const target = wardrobe.find(i => String(i.id) === String(id));
-      setSyncStatus(true);
-      await clothesCol().doc(String(target ? target.id : id)).delete();
-      setSyncStatus(false); showToast('Capo eliminato');
+      setSyncStatus(true); await clothesCol().doc(String(target ? target.id : id)).delete(); setSyncStatus(false); showToast('Capo eliminato');
     }
 
     // --- MOTORE ABBINAMENTO ---
@@ -2948,23 +2488,14 @@
         primavera_estate: ['primavera', 'estivo', 'mezza'], autunno_inverno: ['autunno', 'invernale', 'mezza']
       };
       if ((compat[targetSeason] || []).includes(itemSeason)) return 4;
-      if ((targetSeason === 'estivo' && ['invernale', 'autunno_inverno'].includes(itemSeason)) ||
-          (targetSeason === 'invernale' && ['estivo', 'primavera_estate'].includes(itemSeason))) return -12;
+      if ((targetSeason === 'estivo' && ['invernale', 'autunno_inverno'].includes(itemSeason)) || (targetSeason === 'invernale' && ['estivo', 'primavera_estate'].includes(itemSeason))) return -12;
       return -2;
     }
 
-    function getUsageScore(item, usageMode) {
-      if (usageMode === 'most_used') return item.isFavorite ? 14 : -4;
-      if (usageMode === 'least_used') return !item.isFavorite ? 14 : -4;
-      return 0;
-    }
-
+    function getUsageScore(item, usageMode) { return usageMode === 'most_used' ? (item.isFavorite ? 14 : -4) : usageMode === 'least_used' ? (!item.isFavorite ? 14 : -4) : 0; }
     function scoreIndividualItem(item, { targetStyle, targetSeason, usageMode }) {
       let s = getSeasonScore(item.season, targetSeason) + getUsageScore(item, usageMode);
-      if (targetStyle !== 'all') {
-        const diff = Math.abs(item.style - Number(targetStyle));
-        s += (diff === 0 ? 5 : diff === 1 ? 2 : -6);
-      }
+      if (targetStyle !== 'all') { const diff = Math.abs(item.style - Number(targetStyle)); s += (diff === 0 ? 5 : diff === 1 ? 2 : -6); }
       return s;
     }
 
@@ -2973,7 +2504,6 @@
       let score = scoreIndividualItem(b, opts) + scoreIndividualItem(t, opts);
       if (Math.abs(b.style - t.style) >= 2) score -= 7;
       score += getColorScore(t, b) * 1.5;
-
       if (o) {
         score += scoreIndividualItem(o, opts);
         if (Math.abs(o.style - t.style) >= 3 || Math.abs(o.style - b.style) >= 3) score -= 5;
@@ -3007,19 +2537,12 @@
     }
 
     function runOutfitEngine(customLocks = locks, onlySingleSlot = null) {
-      const opts = {
-        targetStyle: document.getElementById('genStyle').value,
-        targetSeason: document.getElementById('genSeason').value,
-        usageMode: document.getElementById('genUsage').value
-      };
-      const incOuter = document.getElementById('genIncludeJacket').checked;
-      const incShoes = document.getElementById('genIncludeShoes').checked;
-      const incBelt  = document.getElementById('genIncludeBelt').checked;
-      const incBag   = document.getElementById('genIncludeBag').checked;
+      const opts = { targetStyle: document.getElementById('genStyle').value, targetSeason: document.getElementById('genSeason').value, usageMode: document.getElementById('genUsage').value };
+      const incOuter = document.getElementById('genIncludeJacket').checked, incShoes = document.getElementById('genIncludeShoes').checked;
+      const incBelt = document.getElementById('genIncludeBelt').checked, incBag = document.getElementById('genIncludeBag').checked;
 
       const bySlot = (slot) => wardrobe.filter(i => getCategoryInfo(i.category).slot === slot);
-      const bottoms = bySlot('bottom'), tops = bySlot('top');
-      const outers = bySlot('outer'), shoesList = bySlot('shoes'), beltsList = bySlot('belt'), bagsList = bySlot('bag');
+      const bottoms = bySlot('bottom'), tops = bySlot('top'), outers = bySlot('outer'), shoesList = bySlot('shoes'), beltsList = bySlot('belt'), bagsList = bySlot('bag');
 
       if (!tops.length || !bottoms.length) {
         document.getElementById('outfitResultArea').innerHTML = `<div class="empty-state"><div class="empty-icon-circle">${iconSvg('shirt', 20)}</div><h3>Servono più capi</h3><p>Aggiungi almeno <strong>1 Pantalone</strong> e <strong>1 Parte Superiore</strong>.</p></div>`;
@@ -3042,14 +2565,11 @@
       basePairs.sort((a, b) => b.score - a.score);
       const topBase = basePairs.slice(0, 20);
 
-      const pickTopN = (list, n, refTop, refBottom) => {
-        if (list.length <= n) return list;
-        return [...list].sort((a, b) => {
-          const sa = scoreIndividualItem(a, opts) + getColorScore(a, refTop) + getColorScore(a, refBottom);
-          const sb = scoreIndividualItem(b, opts) + getColorScore(b, refTop) + getColorScore(b, refBottom);
-          return sb - sa;
-        }).slice(0, n);
-      };
+      const pickTopN = (list, n, refTop, refBottom) => list.length <= n ? list : [...list].sort((a, b) => {
+        const sa = scoreIndividualItem(a, opts) + getColorScore(a, refTop) + getColorScore(a, refBottom);
+        const sb = scoreIndividualItem(b, opts) + getColorScore(b, refTop) + getColorScore(b, refBottom);
+        return sb - sa;
+      }).slice(0, n);
 
       let scoredCombos = [];
       const limitExtra = onlySingleSlot ? 24 : 3;
@@ -3058,21 +2578,16 @@
         const sS = candShoes[0]  === null ? [null] : pickTopN(candShoes,  limitExtra, pair.top, pair.bottom);
         const sB = candBelts[0]  === null ? [null] : pickTopN(candBelts,  limitExtra, pair.top, pair.bottom);
         const sG = candBags[0]   === null ? [null] : pickTopN(candBags,   limitExtra, pair.top, pair.bottom);
-
         for (const o of sO) for (const sh of sS) for (const bl of sB) for (const bg of sG) {
           const combo = { top: pair.top, bottom: pair.bottom, outer: o, belt: bl, shoes: sh, bag: bg };
           scoredCombos.push({ ...combo, score: scoreFullCombo(combo, opts) });
         }
       }
-
       scoredCombos.sort((a, b) => b.score - a.score);
 
       let candidates = scoredCombos;
       if (currentOutfit.top && currentOutfit.bottom) {
-        const diff = scoredCombos.filter(c => {
-          if (onlySingleSlot) return c[onlySingleSlot]?.id !== currentOutfit[onlySingleSlot]?.id;
-          return ['top', 'bottom', 'outer', 'belt', 'shoes', 'bag'].some(k => c[k]?.id !== currentOutfit[k]?.id);
-        });
+        const diff = scoredCombos.filter(c => onlySingleSlot ? c[onlySingleSlot]?.id !== currentOutfit[onlySingleSlot]?.id : ['top', 'bottom', 'outer', 'belt', 'shoes', 'bag'].some(k => c[k]?.id !== currentOutfit[k]?.id));
         if (diff.length > 0) candidates = diff;
         else { showToast('Nessun altro capo alternativo.'); return; }
       }
@@ -3080,52 +2595,41 @@
       const best = candidates[0].score;
       let pool = candidates.filter(c => c.score >= best - 3).slice(0, 8);
       if (!pool.length) pool = candidates.slice(0, 4);
-
       const chosen = pool[Math.floor(Math.random() * pool.length)];
-      lastRerolledSlots = [];
-      ['top', 'bottom', 'outer', 'belt', 'shoes', 'bag'].forEach(k => {
-        if (chosen[k]?.id !== currentOutfit[k]?.id) lastRerolledSlots.push(k);
-      });
 
+      lastRerolledSlots = [];
+      ['top', 'bottom', 'outer', 'belt', 'shoes', 'bag'].forEach(k => { if (chosen[k]?.id !== currentOutfit[k]?.id) lastRerolledSlots.push(k); });
       currentOutfit = { top: chosen.top, bottom: chosen.bottom, outer: chosen.outer, belt: chosen.belt, shoes: chosen.shoes, bag: chosen.bag };
       renderGeneratedOutfit();
     }
 
     function generateOutfit() { runOutfitEngine(locks, null); }
-
     function rerollUnlocked() {
       if (!currentOutfit.top || !currentOutfit.bottom) { generateOutfit(); return; }
       const activeKeys = ['top', 'bottom', 'outer', 'belt', 'shoes', 'bag'].filter(k => Boolean(currentOutfit[k]));
       if (activeKeys.every(k => locks[k])) { showToast('Sblocca almeno un capo per il reroll.'); return; }
       runOutfitEngine(locks, null);
     }
-
     function rerollSingleSlot(slotKey) {
       if (!currentOutfit.top || !currentOutfit.bottom) return;
       if (locks[slotKey]) { showToast('Sblocca prima questo capo.'); return; }
-      runOutfitEngine({
-        top: slotKey !== 'top', bottom: slotKey !== 'bottom', outer: slotKey !== 'outer',
-        belt: slotKey !== 'belt', shoes: slotKey !== 'shoes', bag: slotKey !== 'bag'
-      }, slotKey);
+      runOutfitEngine({ top: slotKey !== 'top', bottom: slotKey !== 'bottom', outer: slotKey !== 'outer', belt: slotKey !== 'belt', shoes: slotKey !== 'shoes', bag: slotKey !== 'bag' }, slotKey);
     }
-
     function toggleLock(slot) { locks[slot] = !locks[slot]; lastRerolledSlots = []; renderGeneratedOutfit(); }
 
     function renderGeneratedOutfit() {
       const area = document.getElementById('outfitResultArea');
       if (!currentOutfit.top || !currentOutfit.bottom) return;
-
       const slots = [
-        { key: 'outer',  icon: 'jacket', label: 'Capispalla', item: currentOutfit.outer },
-        { key: 'top',    icon: 'shirt',  label: 'Sopra',      item: currentOutfit.top },
-        { key: 'bottom', icon: 'pants',  label: 'Sotto',      item: currentOutfit.bottom },
-        { key: 'belt',   icon: 'belt',   label: 'Cintura',    item: currentOutfit.belt },
-        { key: 'shoes',  icon: 'shoe',   label: 'Scarpe',     item: currentOutfit.shoes },
-        { key: 'bag',    icon: 'bag',    label: 'Borsa',      item: currentOutfit.bag }
+        { key: 'outer', icon: 'jacket', label: 'Capispalla', item: currentOutfit.outer },
+        { key: 'top', icon: 'shirt', label: 'Sopra', item: currentOutfit.top },
+        { key: 'bottom', icon: 'pants', label: 'Sotto', item: currentOutfit.bottom },
+        { key: 'belt', icon: 'belt', label: 'Cintura', item: currentOutfit.belt },
+        { key: 'shoes', icon: 'shoe', label: 'Scarpe', item: currentOutfit.shoes },
+        { key: 'bag', icon: 'bag', label: 'Borsa', item: currentOutfit.bag }
       ].filter(s => s.item !== null);
 
-      const styleLabel = document.getElementById('genStyle').selectedOptions[0].text;
-      const usageMode = document.getElementById('genUsage').value;
+      const styleLabel = document.getElementById('genStyle').selectedOptions[0].text, usageMode = document.getElementById('genUsage').value;
       const usageBadge = usageMode === 'most_used' ? ' · Preferiti' : (usageMode === 'least_used' ? ' · Meno usati' : '');
       const hasUnlocked = slots.some(s => !locks[s.key]);
 
@@ -3152,21 +2656,14 @@
                     <button type="button" class="micro-btn lock-toggle" onclick="toggleLock('${s.key}')">${iconSvg(isLocked ? 'lock' : 'unlock', 12)}</button>
                   </div>
                 </div>
-                <div class="item-media" onclick="openDetailModal('${s.item.id}')">
-                  <div class="card-slide"><img src="${imgs[0] || ''}" alt="${escapeHtml(s.item.name)}" /></div>
-                </div>
+                <div class="item-media" onclick="openDetailModal('${s.item.id}')"><div class="card-slide"><img src="${imgs[0] || ''}" alt="${escapeHtml(s.item.name)}" /></div></div>
                 <div class="card-meta" onclick="openDetailModal('${s.item.id}')">
                   <div class="card-title">${escapeHtml(s.item.name)}</div>
-                  <div class="card-sub">
-                    <span class="color-dot" style="background:${colData.hex}"></span>
-                    <span>${subText}</span>
-                    ${sizeShort ? `<span>·</span><strong>${escapeHtml(sizeShort)}</strong>` : ''}
-                  </div>
+                  <div class="card-sub"><span class="color-dot" style="background:${colData.hex}"></span><span>${subText}</span>${sizeShort ? `<span>·</span><strong>${escapeHtml(sizeShort)}</strong>` : ''}</div>
                 </div>
               </div>`;
           }).join('')}
-        </div>
-      `;
+        </div>`;
     }
 
     // --- LOOK SALVATI ---
@@ -3177,23 +2674,15 @@
       document.getElementById('saveLookModal').classList.add('open');
       setTimeout(() => { input.focus(); input.select(); }, 50);
     }
-
     function closeSaveLookModal() { document.getElementById('saveLookModal').classList.remove('open'); }
-
     async function confirmSaveLook(event) {
       event.preventDefault();
       if (!currentUser || !currentOutfit.top || !currentOutfit.bottom) return;
       const name = document.getElementById('saveLookNameInput').value.trim();
       if (!name) return;
-
-      const outfit = {
-        id: 'outfit_' + Date.now(), name,
-        itemIds: [currentOutfit.outer?.id, currentOutfit.top.id, currentOutfit.bottom.id, currentOutfit.belt?.id, currentOutfit.shoes?.id, currentOutfit.bag?.id].filter(Boolean),
-        createdAt: Date.now()
-      };
+      const outfit = { id: 'outfit_' + Date.now(), name, itemIds: [currentOutfit.outer?.id, currentOutfit.top.id, currentOutfit.bottom.id, currentOutfit.belt?.id, currentOutfit.shoes?.id, currentOutfit.bag?.id].filter(Boolean), createdAt: Date.now() };
       if (IS_LOCAL_PREVIEW) { savedOutfits.unshift(outfit); closeSaveLookModal(); renderSavedOutfits(); showToast('Look salvato'); return; }
-      setSyncStatus(true); await outfitsCol().doc(outfit.id).set(outfit); setSyncStatus(false);
-      closeSaveLookModal(); showToast('Look salvato');
+      setSyncStatus(true); await outfitsCol().doc(outfit.id).set(outfit); setSyncStatus(false); closeSaveLookModal(); showToast('Look salvato');
     }
 
     function renderSavedOutfits() {
@@ -3210,9 +2699,7 @@
               <div><strong style="font-size:0.92rem;">${escapeHtml(outfit.name)}</strong><div style="font-size:0.72rem; color:var(--muted);">${new Date(outfit.createdAt).toLocaleDateString('it-IT')}</div></div>
               <button type="button" class="btn btn-danger btn-sm" onclick="deleteSavedOutfit('${outfit.id}')">${iconSvg('trash', 13)}</button>
             </div>
-            <div class="saved-thumbs">
-              ${items.map(it => `<div class="saved-thumb" onclick="openDetailModal('${it.id}')"><div class="saved-thumb-box"><img src="${getItemImages(it)[0] || ''}" alt="${escapeHtml(it.name)}" /></div><span>${escapeHtml(it.name)}</span></div>`).join('')}
-            </div>
+            <div class="saved-thumbs">${items.map(it => `<div class="saved-thumb" onclick="openDetailModal('${it.id}')"><div class="saved-thumb-box"><img src="${getItemImages(it)[0] || ''}" alt="${escapeHtml(it.name)}" /></div><span>${escapeHtml(it.name)}</span></div>`).join('')}</div>
           </div>`;
       }).join('');
     }
@@ -3230,7 +2717,7 @@
 
     // --- BACKUP ---
     function exportBackup() {
-      const data = { version: 10, exportedAt: new Date().toISOString(), profile: userProfile, clothes: wardrobe, outfits: savedOutfits };
+      const data = { version: 11, exportedAt: new Date().toISOString(), profile: userProfile, clothes: wardrobe, outfits: savedOutfits };
       const blob = new Blob([JSON.stringify(data)], { type: 'application/json' }), url = URL.createObjectURL(blob);
       const a = document.createElement('a'); a.href = url; a.download = `backup-trama-${new Date().toISOString().slice(0,10)}.json`; a.click();
       URL.revokeObjectURL(url); showToast('Backup scaricato');
@@ -3251,10 +2738,8 @@
           renderProfileUI(); updateBadge(); renderWardrobe(); renderSavedOutfits(); showToast('Backup caricato'); return;
         }
 
-        setSyncStatus(true); let done = 0;
-        const total = data.clothes.length + (data.outfits || []).length;
+        setSyncStatus(true); let done = 0; const total = data.clothes.length + (data.outfits || []).length;
         if (data.profile && Object.keys(data.profile).length > 0) await profileDoc().set(data.profile, { merge: true });
-
         for (const rawItem of data.clothes) {
           let item = normalizeItem(rawItem);
           if (JSON.stringify(item).length > 850000) {
@@ -3262,14 +2747,10 @@
             for (const src of imgs) recomp.push(await compressImageDataUrl(src, 560, 0.65));
             item.images = recomp; delete item.image;
           }
-          item.schemaV3 = true;
-          await clothesCol().doc(String(item.id)).set(item);
+          item.schemaV3 = true; await clothesCol().doc(String(item.id)).set(item);
           done++; showToast(`Importazione: ${done}/${total}...`);
         }
-        for (const outfit of (data.outfits || [])) {
-          await outfitsCol().doc(String(outfit.id)).set(outfit);
-          done++; showToast(`Importazione: ${done}/${total}...`);
-        }
+        for (const outfit of (data.outfits || [])) { await outfitsCol().doc(String(outfit.id)).set(outfit); done++; showToast(`Importazione: ${done}/${total}...`); }
         setSyncStatus(false); showToast('Backup importato');
       } catch (err) { console.error(err); setSyncStatus(false); showToast('File di backup non valido.'); }
       finally { event.target.value = ''; }
